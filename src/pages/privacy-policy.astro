@@ -1,0 +1,58 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+const sections = [
+  ['scope', 'Scope and contact'], ['data', 'Data we process'], ['tiktok', 'TikTok permissions'],
+  ['tokens', 'OAuth tokens'], ['media', 'Media and storage'], ['purposes', 'Purposes and legal grounds'],
+  ['providers', 'Providers and transfers'], ['retention', 'Retention and security'],
+  ['disconnect', 'Disconnection and deletion'], ['rights', 'Your rights'], ['changes', 'Changes and contact'],
+].map(([id, title]) => ({ id, title }));
+---
+<LegalLayout title="Privacy Policy" description="Learn how Mavetio collects, processes, protects, and manages personal data and authorized social media integrations." path="/privacy-policy" sections={sections} language="en" effective="2026-12-16" updated="2026-12-16">
+  <h2 id="scope">1. Scope and contact</h2>
+  <p>This policy covers the Mavetio website, business inquiries and Mavetio Content Manager at <a href="https://postiz.mavetio.com">postiz.mavetio.com</a>. Mavetio is a trade name operating from Peru. For privacy requests contact <a href="mailto:contacto@mavetio.com">contacto@mavetio.com</a>. When a customer supplies third-party data for a project, the parties must define their respective roles and instructions in their agreement.</p>
+
+  <h2 id="data">2. Data we process</h2>
+  <ul>
+    <li><strong>Inquiries and accounts:</strong> name, email, contact details you provide, account identifiers and support messages to respond to requests and operate the service.</li>
+    <li><strong>Connected social accounts:</strong> platform account identifiers, display information and profile fields actually returned under authorized scopes, to show which account is connected.</li>
+    <li><strong>Content and activity:</strong> videos, images, captions, selected destinations, schedules, publishing status, platform responses and support records necessary to operate or troubleshoot your requested workflow.</li>
+    <li><strong>Technical information:</strong> hosting and connected services may process IP addresses, request times, device or browser information and error records according to their actual configuration.</li>
+  </ul>
+  <p>Do not include passwords, secrets or unnecessary sensitive personal information in an initial inquiry. We do not treat an ordinary website visit as authorization to connect a social account.</p>
+
+  <h2 id="tiktok">3. TikTok API data and permissions</h2>
+  <p>The TikTok connection may request only scopes enabled in the actual developer configuration and displayed on TikTok's authorization screen. The intended scope set for this application is described below; a listed scope is not a claim that TikTok has approved it or that every feature is live.</p>
+  <ul>
+    <li><code>user.info.basic</code>: identify the authorized account using basic information returned by TikTok, such as its identifier, display name and avatar when available.</li>
+    <li><code>user.info.profile</code>: additional profile information only if that scope is enabled, authorized and required for the implemented account display; no specific additional field is claimed here.</li>
+    <li><code>video.publish</code>: direct posting of user-authorized content, only if the permission and workflow are approved and enabled, subject to TikTok's publishing controls.</li>
+    <li><code>video.upload</code>: transfer content so the user can complete editing and publishing within TikTok, only if that workflow is enabled and authorized.</li>
+  </ul>
+  <p>The actual consent screen, account configuration and live workflow determine what is requested and used. A permission under review must not be treated as operational. We do not claim access to unrelated TikTok account data.</p>
+
+  <h2 id="tokens">4. OAuth tokens and account access</h2>
+  <p>OAuth access tokens allow authorized requests to a connected platform; refresh tokens, when issued, support continued access when an access token expires. The application must store and restrict access to these credentials according to its deployed configuration. This website does not expose credentials. We cannot represent a particular encryption, token-rotation schedule or immediate deletion behavior without verifying the running Postiz instance. If you revoke a platform authorization, future calls using that authorization should fail; request removal of any application-held connection and token records using the process below.</p>
+
+  <h2 id="media">5. Uploaded media and publishing</h2>
+  <p>Users may provide videos, images and other files for content planning or publishing. The confirmed workflow uses Google Drive for source videos and Google Sheets for content and schedules. Postiz and n8n run on a self-hosted VPS managed using EasyPanel; Zernio is also used for TikTok. Media may be copied or processed as needed for an authorized transfer. Some platform methods, including TikTok's <code>PULL_FROM_URL</code>, require an externally accessible URL from a verified domain or prefix. Access to one such URL is not permission to browse the entire media library. The destination platform handles published content under its own terms.</p>
+
+  <h2 id="purposes">6. Purposes, legal grounds and cookies</h2>
+  <p>We use information to answer inquiries, provide a requested service, maintain authorized social connections, schedule and deliver content, resolve errors, protect accounts and meet applicable obligations. Depending on the activity, processing may rely on a contract, an applicable legal obligation or consent where required by law. OAuth consent concerns the platform permissions shown to you; it does not itself replace every other privacy notice or legal basis. Any separate AI project requiring new data uses or providers needs its own agreed terms. This policy does not authorize selling TikTok data, using it for unrelated advertising or training AI models.</p>
+  <p>The website and application may use technically necessary browser storage for core functions. Optional analytics or advertising cookies must be disclosed and controlled according to the actual deployed configuration before use; this document does not claim that such tools are currently active.</p>
+
+  <h2 id="providers">7. Providers, sharing and international processing</h2>
+  <p>Information may pass through the connected platform, the self-hosted VPS, Postiz, n8n, Google Drive and Sheets, Zernio for TikTok, Cloudflare for the public website and the business email service when you contact us. EasyPanel administers the VPS and is not identified as its hosting provider. Other social platforms receive content only when connected and selected. We do not publish an unverified VPS host, server country, email provider or complete cross-border transfer map. Some providers or platforms may process data outside Peru; their role and safeguards must be verified for the actual deployment.</p>
+
+  <h2 id="retention">8. Retention and security</h2>
+  <p>Account records, OAuth tokens, media, scheduled posts, publishing history, technical logs and backups should be kept only for a purpose that remains valid or where applicable law requires retention. Actual periods and backup deletion behavior depend on the running application and its operational procedures and are not stated as fixed numbers here. Access should be limited to authorized personnel and processes. Do not share tokens or passwords through support email. If you suspect unauthorized access, revoke the platform connection and notify us promptly.</p>
+
+  <h2 id="disconnect">9. Disconnecting accounts and deleting data</h2>
+  <p>Where Mavetio Content Manager offers a disconnect control, use it for the relevant social account. You can also revoke the connection in TikTok's settings for authorized applications; Google connections can be reviewed in <a href="https://myaccount.google.com/connections">Google Account connections</a>, and Meta connections in the relevant Facebook or Instagram app settings. Interface names may vary. If you cannot locate the correct connection, email us with the platform and account identifier; do not send a password or token.</p>
+  <p>To request deletion, email <a href="mailto:contacto@mavetio.com?subject=Personal%20data%20deletion">contacto@mavetio.com</a> and identify the account, service, data and any pending posts to cancel. We may request only the information reasonably needed to verify your identity or authority. We will explain what we can remove from application records, media, processing copies and backups, and any data that must remain under a legal obligation. Disconnecting does not itself delete all stored data. Deleting a source file does not remove content already published on a third-party platform; use that platform's controls for the published post.</p>
+
+  <h2 id="rights">10. Your rights and children's privacy</h2>
+  <p>You may request information, access, correction, cancellation or deletion, objection and withdrawal of consent when applicable under Peruvian law. Write to <a href="mailto:contacto@mavetio.com">contacto@mavetio.com</a> with the right you wish to exercise; the request can be made without logging in. We will handle it under applicable legal requirements and explain any justified limitation. You may also contact Peru's <a href="https://www.gob.pe/anpd">National Authority for Personal Data Protection</a>. Mandatory privacy rights in other applicable jurisdictions, including the GDPR where it applies, are not excluded by this policy. The service is not directed at children; do not connect an account or upload a child's personal data without the appropriate legal authority.</p>
+
+  <h2 id="changes">11. Changes and contact</h2>
+  <p>Material changes to purposes, recipients or permissions should be communicated before the new processing begins, with consent where required. For questions contact <a href="mailto:contacto@mavetio.com">contacto@mavetio.com</a>. See the <a href="/terms-of-service">Terms of Service</a> and the <a href="/politica-de-privacidad" lang="es">Spanish privacy policy</a>. Third-party websites and platforms maintain their own privacy notices.</p>
+</LegalLayout>

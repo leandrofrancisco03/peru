@@ -29,7 +29,9 @@ for (const page of pages.values()) {
  assert(!descriptions.has(desc), route + ': descripción duplicada'); descriptions.add(desc);
  assert(select('h1').length === 1, route + ': debe tener un H1');
  assert(select('main').length === 1, route + ': debe tener un main');
- assert(attr(select('html')[0], 'lang') === 'es-PE', route + ': idioma peruano');
+ const englishLegal = ['/privacy-policy', '/terms-of-service'].includes(route);
+ const language = englishLegal ? 'en' : 'es-PE';
+ assert(attr(select('html')[0], 'lang') === language, route + ': idioma correcto');
  assert(nodes.some(n => attr(n,'id') === 'main-content'), route + ': destino del enlace de salto');
  assert(!html.includes('/undefined') && !html.includes('client:only'), route + ': contenido o URL inválida');
  const canonical = select('link').filter(n => attr(n, 'rel') === 'canonical');
@@ -51,11 +53,11 @@ for (const page of pages.values()) {
    const ids = graph.map(n => n['@id']).filter(Boolean);
    assert(new Set(ids).size === ids.length, route + ': identificadores JSON-LD duplicados');
    const webPage = graph.find(n => n['@id'] === expected + '#webpage');
-   assert(webPage?.url === expected && webPage?.inLanguage === 'es-PE', route + ': identidad WebPage');
+   assert(webPage?.url === expected && webPage?.inLanguage === language, route + ': identidad WebPage');
    assert(webPage?.name === text(title[0]) && webPage?.description === desc, route + ': metadatos y schema no coinciden');
    if (webPage?.mainEntity?.['@id']) assert(ids.includes(webPage.mainEntity['@id']), route + ': mainEntity sin entidad');
    const organization = graph.find(n => n['@type'] === 'Organization');
-   const legalPage = ['/politica-de-privacidad', '/terminos-y-condiciones'].includes(route);
+   const legalPage = ['/politica-de-privacidad', '/terminos-y-condiciones', '/privacy-policy', '/terms-of-service'].includes(route);
    if (legalPage) {
     assert(!organization?.telephone && organization?.contactPoint?.email === 'contacto@mavetio.com', route + ': contacto legal debe usar solo correo empresarial');
     assert(!/tel:|wa\.me\/|970\s*430\s*127|51970430127/.test(html), route + ': teléfono no autorizado en página legal');
@@ -109,7 +111,7 @@ for (const page of pages.values()) {
   assert(attr(img,'alt') !== undefined, route + ': imagen sin alt');
   assert(attr(img,'width') && attr(img,'height'), route + ': imagen sin dimensiones');
  }
- if (!['/politica-de-privacidad', '/terminos-y-condiciones'].includes(route)) assert(select('a').some(n => attr(n, 'href') === 'https://wa.me/51970430127'), route + ': enlace WhatsApp incorrecto');
+ if (!['/politica-de-privacidad', '/terminos-y-condiciones', '/privacy-policy', '/terms-of-service'].includes(route)) assert(select('a').some(n => attr(n, 'href') === 'https://wa.me/51970430127'), route + ': enlace WhatsApp incorrecto');
  const refs = [...select('a').map(n => ({ value: attr(n,'href'), anchor: true })), ...select('img').map(n => ({ value: attr(n,'src') })), ...oneMeta('property','og:image').map(n => ({ value: attr(n,'content') })), ...select('link').filter(n => ['stylesheet','icon'].includes(attr(n,'rel'))).map(n => ({ value: attr(n,'href') })), ...select('script').filter(n => attr(n,'src')).map(n => ({ value: attr(n,'src') }))];
  for (const ref of refs) {
   if (!ref.value || /^(mailto:|tel:)/.test(ref.value)) continue;

@@ -1,0 +1,49 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+const sections = [
+  ['introduction', 'Introduction and acceptance'], ['accounts', 'Eligibility and accounts'],
+  ['service', 'Service and publishing controls'], ['integrations', 'Social media integrations'],
+  ['content', 'Your content and media'], ['acceptable-use', 'Acceptable use'],
+  ['availability', 'Availability and external platforms'], ['termination', 'Disconnecting and termination'],
+  ['privacy', 'Privacy'], ['liability', 'Responsibility and applicable law'],
+  ['changes', 'Changes and contact'],
+].map(([id, title]) => ({ id, title }));
+---
+<LegalLayout title="Terms of Service" description="Read the terms governing the use of Mavetio and Mavetio Content Manager, including social media integrations and content publishing." path="/terms-of-service" sections={sections} language="en" effective="2026-12-16" updated="2026-12-16">
+  <h2 id="introduction">1. Introduction and acceptance</h2>
+  <p>These terms describe the use of services offered under the Mavetio trade name in Peru, including Mavetio Content Manager at <a href="https://postiz.mavetio.com">postiz.mavetio.com</a>. Use of the application is subject to these terms and any separately agreed service proposal. Connecting a social account or scheduling content requires the account holder's authorization. Visiting this website alone does not create a service contract.</p>
+  <p>Mavetio Content Manager supports planning, managing, scheduling and publishing content through authorized social media integrations. It uses a self-hosted Postiz deployment managed with Docker and EasyPanel. Mavetio is independent and is not sponsored, administered or endorsed by TikTok.</p>
+
+  <h2 id="accounts">2. Eligibility, accounts and security</h2>
+  <p>You must be able to enter into an agreement under applicable law and be authorized to administer each connected account. Keep application credentials secure, provide accurate account information and notify <a href="mailto:contacto@mavetio.com">contacto@mavetio.com</a> of suspected unauthorized use. Do not send passwords, OAuth tokens or client secrets by email. Access for a team member must reflect that person's actual authority.</p>
+
+  <h2 id="service">3. Service and publishing controls</h2>
+  <p>You choose or provide the media, caption, destination, timing and available audience or interaction settings. Review them before authorizing a post. A scheduled post authorizes only the requested operation; it is not permission to publish other content or change future instructions without authorization. Where a platform requires a further confirmation, it must be obtained through the applicable interface. If publishing fails, check the platform's actual status before retrying to avoid duplicates.</p>
+  <p>Features depend on the integrations actually configured and approved for the application. The availability of a described workflow does not mean that every platform permission has been approved. Any commercial pricing, subscription, support level, cancellation charge or refund condition must be disclosed in an accepted proposal where applicable; none is established merely by visiting this page.</p>
+
+  <h2 id="integrations">4. Social media integrations and TikTok</h2>
+  <p>Social account connections use the authorization mechanisms provided by each platform. Grant only the permissions shown on that platform's consent screen and needed for the function you choose. You may withdraw an authorization. Disconnecting a social account may stop future scheduled posts. TikTok and other platforms may impose posting quotas, visibility restrictions, content review, API changes or outages. Mavetio cannot guarantee that a platform will accept, distribute or publicly display a post.</p>
+  <p>For TikTok, direct publication and upload for completion in TikTok are distinct workflows. Each may require a separate permission and platform approval. Users must retain control of the requested post and any required privacy, commercial-content, music and interaction choices. The user is responsible for following the applicable <a href="https://www.tiktok.com/legal/">TikTok terms</a> and other connected platforms' rules. YouTube integrations are also subject to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>.</p>
+
+  <h2 id="content">5. Your content, intellectual property and uploaded media</h2>
+  <p>You retain ownership of your videos, images, text and other materials. You grant Mavetio only the limited permission needed to store, process, transmit and publish content according to your authorized instructions. You must have the necessary rights and consents for images, video, music, trademarks and personal information in the content. Uploading content does not transfer its ownership to Mavetio. Any software deliverables and licenses outside this application are governed by the relevant project agreement.</p>
+  <p>Some media transfer methods require an externally accessible file URL so that an authorized platform can retrieve the file. Such a URL does not authorize access to your entire media library. Do not upload confidential material without assessing the visibility and sharing settings of the chosen workflow.</p>
+
+  <h2 id="acceptable-use">6. Acceptable use</h2>
+  <p>Do not use the service for spam, impersonation, fraud, illegal activity, infringement of intellectual property, unauthorized account access, artificial manipulation of engagement metrics or evasion of platform limits. You must not use an account or content you are not permitted to manage. We may restrict a connection when reasonably necessary to address abuse, security risks or a platform requirement, and communicate the measure when legally and practically possible.</p>
+
+  <h2 id="availability">7. Availability and external platforms</h2>
+  <p>Maintenance, network faults, expired authorizations and third-party decisions may interrupt service. We do not promise uninterrupted access or a particular result from external platforms. These statements do not remove rights or remedies that applicable law makes mandatory. Material service changes should be communicated before they apply where required.</p>
+
+  <h2 id="termination">8. Disconnecting accounts and termination</h2>
+  <p>You can revoke a social authorization in the platform's connected-app settings and request assistance at <a href="mailto:contacto@mavetio.com?subject=Disconnect%20social%20account">contacto@mavetio.com</a>. Where the application exposes a disconnect control, use it to remove the connection there as well. A platform revocation and application disconnection can affect scheduled posts. They do not automatically remove media, historical records or content already published on the destination platform. Request deletion of Mavetio-controlled data separately under the <a href="/privacy-policy">Privacy Policy</a>. Any contract termination and outstanding obligations follow the accepted agreement and applicable law.</p>
+
+  <h2 id="privacy">9. Privacy</h2>
+  <p>Our <a href="/privacy-policy">Privacy Policy</a> explains data categories, OAuth access, providers, deletion requests and your rights. Each party must address the lawful use of third-party personal information included in content or a project.</p>
+
+  <h2 id="liability">10. Responsibility and applicable law</h2>
+  <p>Each party is responsible for its conduct under the applicable agreement and law. No disclaimer here excludes non-waivable consumer or data-protection rights. Peruvian law applies to Mavetio's operation in Peru, without depriving users elsewhere of any mandatory rights that apply to them. Contact us first to describe a service issue; this does not prevent you from contacting a competent authority.</p>
+
+  <h2 id="changes">11. Changes and contact</h2>
+  <p>Material changes to these terms will be communicated before they take effect when required. They do not retroactively replace an accepted contract without the necessary agreement. For questions, write to <a href="mailto:contacto@mavetio.com">contacto@mavetio.com</a>. Read our <a href="/privacy-policy">Privacy Policy</a> or the <a href="/terminos-y-condiciones" lang="es">Spanish terms</a>.</p>
+</LegalLayout>
