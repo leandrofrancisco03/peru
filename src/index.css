@@ -235,3 +235,23 @@ img { max-width: 100%; height: auto; }
 @media (max-width: 760px) { .example-flow { grid-template-columns: minmax(0,1fr); gap: 24px; } .hero-actions > .button { width: 100%; } .solution-figure { width: 100%; max-width: 540px; margin-inline: auto; } .page-heading h1 { font-size: clamp(32px,8vw,39px); } }
 @media (max-width: 400px) { .brand { font-size: 15px; letter-spacing: -.3px; } .brand img { width: 30px; height: 30px; margin-right: 7px; } .mobile-menu summary { padding-inline: 6px; } }
 @media (prefers-reduced-motion: reduce) { .button:hover,.post-card:hover .post-cover img { transform: none; } }
+
+/* IA Partner: responsive editorial hierarchy and a readable reference flow. */
+.partner-hero { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:48px; align-items:center; padding-block:36px 56px; }
+.partner-hero .page-heading { margin:0; padding:0; }
+.partner-hero h1 { font-size:clamp(36px,4.3vw,62px); line-height:1.08; max-width:15ch; }
+.partner-demo { min-width:0; padding:28px; border:1px solid #276072; border-radius:20px; background:radial-gradient(ellipse at top right,#103e4b,#0d1728 70%); box-shadow:0 24px 70px #0003; }
+.partner-demo h2 { font-size:24px; margin:16px 0 24px; }
+.partner-steps { list-style:none; padding:0; margin:0; }
+.partner-steps li { display:flex; gap:16px; padding:16px 0; border-top:1px solid #24404d; }
+.partner-steps li > span { color:var(--cyan); font-size:13px; padding-top:3px; }
+.partner-steps strong { color:#f5f8ff; }
+.partner-steps p { font-size:14px; color:var(--muted); margin:5px 0 0; line-height:1.6; }
+.demo-detail { border:1px solid #355061; border-radius:10px; padding:14px; margin-top:18px; }
+.demo-detail summary { cursor:pointer; min-height:28px; color:#a5f3fc; }
+.demo-detail dt { color:var(--muted); font-size:12px; margin-top:12px; }
+.demo-detail dd { margin:3px 0 0; font-size:14px; }
+.partner-comparison { max-width:900px; margin-inline:auto; }
+.prose table { display:block; overflow-x:auto; max-width:100%; }
+.info-card,.page-heading,.prose,.article-body { min-width:0; overflow-wrap:break-word; }
+@media(max-width:760px) { .partner-hero { grid-template-columns:minmax(0,1fr); gap:28px; padding-block:18px 32px; } .partner-hero h1 { font-size:clamp(34px,9vw,48px); } .partner-demo { padding:22px; } .partner-hero .hero-actions { align-items:flex-start; } .partner-hero .hero-note { font-size:13px; } }

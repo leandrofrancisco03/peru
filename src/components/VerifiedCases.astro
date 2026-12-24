@@ -1,0 +1,5 @@
+---
+interface Props { cases?: { title: string; metric: string; context: string; source: string }[] }
+const { cases = [] } = Astro.props;
+---
+{cases.length > 0 && <section class="shell section"><h2 class="section-title">Casos y métricas verificables</h2><div class="cards-grid">{cases.map(item => <article class="info-card"><h3>{item.title}</h3><strong>{item.metric}</strong><p>{item.context}</p><a href={item.source}>Consultar evidencia</a></article>)}</div></section>}

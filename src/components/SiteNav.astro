@@ -1,7 +1,7 @@
 ---
 interface Props { brandIcon: string; }
 const { brandIcon } = Astro.props;
-const links = [ ['/servicios', 'Servicios'], ['/sectores', 'Sectores'], ['/peru', 'Perú'], ['/blog', 'Blog'], ['/recursos', 'Recursos'] ];
+const links = [ ['/ia-partner', 'IA Partner'], ['/servicios', 'Servicios'], ['/sectores', 'Sectores'], ['/peru', 'Perú'], ['/blog', 'Blog'], ['/recursos', 'Recursos'] ];
 const path = Astro.url.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '').replace(/\/$/, '') || '/';
 ---
 <header class="site-header">
