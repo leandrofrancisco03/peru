@@ -12,11 +12,22 @@ relatedServices: ["automatizacion-con-n8n", "integraciones-y-apis"]
 ctaTitle: "Convirtamos el recorrido en una prueba"
 ctaText: "Comparte herramientas, responsables y un ejemplo anonimizado para delimitar una automatización útil."
 ctaLabel: "Evaluar mi proceso"
+dateModified: "2026-12-29"
 ---
 
 El área de operaciones pide materiales por un chat. Administración recibe una captura, el responsable aprueba otra cantidad y alguien vuelve a solicitar lo mismo por correo. Al final existen dos pedidos y ninguna evidencia clara de qué se autorizó.
 
 Automatizar compras internas empieza por convertir esas conversaciones en solicitudes reconocibles. Este ejemplo de diseño está pensado para empresas de Perú que coordinan varias áreas; no representa un caso de cliente ni sustituye los controles contables del negocio.
+
+## Matriz de aprobación para copiar
+
+| Condición interna | Quién revisa | Qué obliga a revisar de nuevo |
+| --- | --- | --- |
+| Dentro del límite delegado y presupuestado | Responsable del área | Cambio de importe o moneda |
+| Supera el límite delegado | Responsable con facultad superior | Aumento o cambio de proveedor |
+| Fuera de presupuesto | Administración y titular del presupuesto | Cambio de partida o alcance |
+
+Completa los límites en soles con administración. Prueba un pedido exactamente en el límite y otro un sol por encima antes de activar avisos.
 
 ## Distingue solicitud, aprobación y pedido
 

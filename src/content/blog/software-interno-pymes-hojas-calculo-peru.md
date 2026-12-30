@@ -11,9 +11,14 @@ ctaText: "Comparte una muestra anonimizada y las herramientas de tu equipo para 
 ctaLabel: "Agendar diagnóstico gratuito"
 relatedServices: ["automatizacion-con-n8n"]
 relatedPosts: ["elegir-primer-piloto-automatizacion-peru"]
+dateModified: "2026-12-29"
 ---
 
 La hoja no está vacía: tiene toda la operación. El problema es que dos personas cambian el mismo estado y el cliente recibe respuestas distintas.
+
+## Una decisión con el pedido sobre la mesa
+
+Ensaya el mismo pedido con dos usuarios. Si solo falta elegir una unidad válida, configura el formulario. Si el pedido es correcto pero alguien copia a mano el código para almacén, prueba una [tabla de equivalencias](/blog/conectar-crm-almacen-codigos-producto). Si ventas, cliente y almacén necesitan ver y aprobar partes distintas del pedido, dibuja las [tres pantallas del portal](/blog/portal-pedidos-distribuidores) antes de estimar el desarrollo.
 
 ## Resumen ejecutivo
 

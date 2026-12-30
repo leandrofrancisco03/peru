@@ -67,7 +67,9 @@ for (const page of pages.values()) {
    if (route.startsWith('/blog/')) {
     articles++; assert(!!article, route + ': falta BlogPosting');
     assert(article?.mainEntityOfPage?.['@id'] === expected + '#webpage', route + ': mainEntityOfPage');
-    assert(article?.author?.['@type'] === 'Organization', route + ': autoría');
+    const byline = select('a').find(n => attr(n, 'href') === '/sobre-nosotros' && attr(n.parentNode, 'class') === 'article-byline');
+    const signature = byline && text(byline);
+    assert(signature === 'Equipo Mavetio Systems' ? article?.author?.['@type'] === 'Organization' : signature && article?.author?.['@type'] === 'Person' && article.author.name === signature, route + ': autoría');
     assert(new Date(article?.dateModified) >= new Date(article?.datePublished), route + ': fechas');
     assert(graph.some(n => n['@type'] === 'BreadcrumbList'), route + ': breadcrumb');
    }

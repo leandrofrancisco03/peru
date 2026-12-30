@@ -10,15 +10,25 @@ imageAlt: "Tarjeta sobre propuestas claras y seguimiento de cotizaciones B2B."
 relatedServices: ["automatizacion-con-n8n", "integraciones-y-apis"]
 relatedPosts: ["automatizar-leads-n8n-crm","automatizar-ventas-whatsapp-peru","cuanto-cuesta-automatizar-procesos-peru"]
 excerpt: "Automatiza cotizaciones en Perú con n8n y CRM: requisitos completos, versiones, moneda, aprobación y seguimiento de la propuesta vigente."
-dateModified: "2026-10-12"
 ctaTitle: "Ordenemos la preparación de tus propuestas"
 ctaText: "Trae una plantilla sin datos de clientes y explica quién aprueba alcance, importes y condiciones antes del envío."
 ctaLabel: "Revisar mi circuito de cotización"
+dateModified: "2026-12-29"
 ---
 
 Un cliente pide ampliar cantidades mientras el asesor prepara la propuesta. Operaciones consulta el primer archivo y ventas envía el segundo. El problema no es producir el PDF: es saber qué versión tiene autorización y qué aceptó el cliente.
 
 Para un proveedor de servicios o suministros en Perú, automatizar cotizaciones implica organizar esa cadena. El siguiente diseño conserva revisión comercial y técnica, y utiliza n8n para mover información entre el formulario, CRM, catálogo y documentos.
+
+## Tablero mínimo para el siguiente contacto
+
+| Estado | Siguiente acción | Cuándo detener el aviso |
+| --- | --- | --- |
+| Enviada | Confirmar recepción en la fecha acordada | Respuesta o devolución del correo |
+| En evaluación | Resolver la duda registrada | Nueva versión pendiente de aprobación |
+| Aceptada | Entregar el alcance a operaciones | Inmediatamente al registrar aceptación |
+
+Si el cliente pide una pausa, registra hasta cuándo y cancela los avisos en cola. Para visitas con mediciones, usa el [recorrido de cotización técnica](/blog/cotizaciones-servicios-tecnicos-instalaciones-peru).
 
 ## La ficha de entrada debe permitir decidir qué falta
 

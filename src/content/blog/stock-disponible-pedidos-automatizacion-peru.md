@@ -12,11 +12,16 @@ relatedServices: ["integraciones-y-apis", "automatizacion-con-n8n"]
 ctaTitle: "Convirtamos el recorrido en una prueba"
 ctaText: "Comparte herramientas, responsables y un ejemplo anonimizado para delimitar una automatización útil."
 ctaLabel: "Evaluar mi proceso"
+dateModified: "2026-12-29"
 ---
 
 Ventas consulta una hoja que muestra doce unidades. Dos asesores ofrecen ocho unidades cada uno y ambos mensajes parecen correctos. El problema no estaba en la suma: nadie había descontado las reservas que ya comprometían el inventario.
 
 Conectar ventas y almacén exige definir qué significa «disponible». Esta guía propone un recorrido para negocios de distribución en Perú; no describe una integración existente ni garantiza disponibilidad de un producto.
+
+## Cómo calcular el stock disponible
+
+El stock disponible es la cantidad que todavía puedes comprometer. Con 20 piezas físicas y 6 reservadas quedan 14 disponibles si todas están aptas para venta. Si 2 están dañadas y no forman parte de la reserva, quedan 12. Antes de restar, verifica si el sistema ya descontó los bloqueos. En un [portal de distribución](/blog/portal-pedidos-distribuidores), muestra la unidad y la hora de la consulta junto al resultado.
 
 ## El inventario necesita más de una cifra
 

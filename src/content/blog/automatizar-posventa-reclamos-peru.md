@@ -5,7 +5,6 @@ excerpt: "Organiza incidencias posventa con pedido de origen, responsables y evi
 category: "Operación comercial"
 tags: ["automatización", "procesos", "Perú"]
 datePublished: "2026-11-15"
-dateModified: "2026-11-25"
 image: "/og/ventas-peru.png"
 imageAlt: "Tarjeta editorial de Mavetio sobre automatización de procesos."
 relatedPosts: ["automatizar-ventas-whatsapp-peru", "automatizar-reportes-ventas-peru"]
@@ -13,11 +12,24 @@ relatedServices: ["automatizacion-con-n8n", "whatsapp-api-oficial"]
 ctaTitle: "Revisemos el recorrido de tu equipo"
 ctaText: "Comparte herramientas, responsables y una excepción con datos anonimizados para delimitar una primera prueba."
 ctaLabel: "Evaluar mi proceso"
+dateModified: "2026-12-29"
 ---
 
 Una entrega llegó incompleta y el cliente escribe a dos asesores. Uno ofrece revisar el pedido y el otro registra el caso como resuelto porque ya respondió. La conversación avanzó, pero nadie confirmó la solución.
 
 Automatizar la posventa empieza por distinguir **respuesta, actuación y resolución**. Esta guía propone un circuito para una empresa de Perú que recibe incidencias por varios canales. Es un ejemplo de diseño, no un resultado atribuido a un cliente.
+
+## Ficha copiable de reclamo
+
+| Campo | Ejemplo ilustrativo |
+| --- | --- |
+| Pedido y línea | P-18, caja 2 |
+| Motivo y evidencia | Falta una pieza según recepción |
+| Responsable y próxima acción | Almacén contrasta guía y preparación |
+| Condición de cierre | Cliente recibe la pieza o acepta la solución acordada |
+| Reapertura | Cliente comunica que la reposición llegó incompleta |
+
+Al reabrir, conserva la primera resolución y asigna una acción nueva al mismo expediente. Así podrás distinguir reclamos nuevos de soluciones que no se completaron.
 
 ## Vincula la incidencia con la operación original
 

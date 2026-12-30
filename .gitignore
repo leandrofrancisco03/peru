@@ -9,3 +9,7 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Exportaciones internas de auditoría y Search Console
+/docs/EVIDENCIA-SEO-*.md
+/docs/seo-interno/

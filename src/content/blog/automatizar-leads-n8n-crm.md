@@ -9,16 +9,20 @@ image: "/og/n8n.png"
 imageAlt: "Tarjeta editorial sobre flujos que conectan la operación."
 relatedServices: ["automatizacion-con-n8n","integraciones-y-apis"]
 excerpt: "Arquitectura de leads con webhooks, idempotencia, Redis y conciliación: evita que los reintentos creen oportunidades o tareas comerciales duplicadas."
-dateModified: "2026-10-12"
 ctaTitle: "¿Tu formulario genera pendientes o duplicados?"
 ctaText: "Revisamos un evento de entrada, el registro que debería crear y cómo recuperar una escritura interrumpida."
 ctaLabel: "Revisar mi flujo hacia el CRM"
 relatedPosts: ["automatizar-cotizaciones-seguimiento-peru","automatizar-ventas-whatsapp-peru","orquestacion-n8n-vs-zapier"]
+dateModified: "2026-12-29"
 ---
 
 Un formulario confirma el envío, pero el CRM tarda en responder. El visitante reintenta y el asesor recibe dos oportunidades. También puede ocurrir lo contrario: el CRM guardó la solicitud, la conexión se cortó y n8n la considera fallida. Repetir todo el flujo puede duplicar el efecto comercial.
 
 El objetivo de esta arquitectura es conservar cada solicitud legítima y procesar una sola vez cada evento repetido. Se aplica a captación web, contactos por WhatsApp y solicitudes de cotización para empresas de Perú. No equivale a borrar cualquier registro que comparta teléfono.
+
+## Un contacto puede generar dos oportunidades válidas
+
+Imagina que el lunes Rosa pide una instalación para su tienda y el miércoles consulta por el almacén. Conserva un contacto y dos solicitudes con referencias propias. Si el CRM recibe dos veces el evento del lunes, debe quedar una sola solicitud para la tienda. Comprueba el resultado contando contactos, solicitudes y tareas por separado: un contacto, dos solicitudes y una tarea inicial por solicitud. Deduplicar solo por teléfono habría descartado el trabajo del miércoles.
 
 ## Reconstruye primero la operación incompleta
 
