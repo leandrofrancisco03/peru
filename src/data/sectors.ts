@@ -1,45 +1,57 @@
 export const sectors = [
   {
     "slug": "comercio-y-distribucion",
-    "name": "Comercio y distribuciÃ³n",
-    "title": "Pedidos y almacÃ©n conectados para comercio en PerÃº",
-    "description": "Coordina venta, reserva y despacho sin confundir stock disponible con confirmado. DiseÃ±o de integraciÃ³n para comercios y distribuidores en PerÃº.",
-    "intro": "La prioridad es entregar a almacÃ©n un pedido que pueda preparar: producto reconocido, unidad correcta y compromiso validado. DiseÃ±amos el traspaso desde ventas para que las incidencias vuelvan al responsable adecuado.",
-    "problem": "Una conversaciÃ³n atendida no equivale a un pedido registrado. Cuando catÃ¡logo, stock y despacho estÃ¡n separados, el asesor puede ofrecer un producto agotado o duplicar un pedido al reenviar el mensaje. La soluciÃ³n empieza por identificar cuÃ¡l es el sistema autorizado para cada dato.",
+    "name": "Comercio y distribución",
+    "title": "Automatización de pedidos para distribuidoras en Perú",
+    "description": "Conecta WhatsApp, ventas y almacén con Mavetio. Verifica stock, evita pedidos duplicados y coordina entregas parciales. Cotiza la integración de tu ERP.",
+    "intro": "¿Tus vendedores copian pedidos de WhatsApp al sistema de ventas y llaman al almacén para confirmar existencias? En Mavetio conectamos esos pasos para que comercios y distribuidoras puedan consultar qué cantidad se reservó, qué salió a reparto y qué queda por entregar.",
+    "problem": "Tu almacén registra 50 cajas, pero 20 ya están reservadas para otros clientes. Si ventas mira solo el total, puede prometer un pedido de 40 cuando quedan 30 disponibles. La integración consulta el saldo disponible de la sede que despacha y pide confirmación al almacén si el dato está desactualizado.",
     "workflow": [
       [
-        "Recibir y clasificar",
-        "Registra canal, producto, cantidad y destino. Si el cliente utiliza un nombre distinto al del catÃ¡logo, solicita validaciÃ³n antes de convertirlo en un cÃ³digo de producto."
+        "Identificar el producto y la presentación",
+        "El vendedor recibe el pedido con el código de catálogo, la cantidad y el destino. Si el mensaje dice «tres paquetes» y hay dos presentaciones, el sistema pide aclarar cuál necesita el comprador.",
       ],
       [
-        "Consultar y reservar",
-        "Lee precio y existencias desde la fuente definida. Reserva solo si el sistema admite esa operaciÃ³n con control de concurrencia; de lo contrario, solicita confirmaciÃ³n al almacÃ©n."
+        "Verificar el precio y reservar stock",
+        "Consulta la lista de precios del cliente y la disponibilidad por almacén. Si el ERP permite reservar unidades, registra la referencia de la reserva. Si solo permite consultas, deja la confirmación a cargo del almacén.",
       ],
       [
-        "Confirmar y seguir",
-        "Crea el pedido con un identificador Ãºnico, registra su aceptaciÃ³n y comunica el estado confirmado. Cancelaciones y devoluciones deben tener una ruta separada."
+        "Seguir el pedido hasta la entrega",
+        "Cada despacho queda vinculado al pedido original. Ventas puede revisar las cantidades enviadas y entregadas por producto, y asignar una fecha de seguimiento al saldo pendiente.",
       ]
     ],
     "inputs": [
-      "CatÃ¡logo con cÃ³digos y unidades de venta.",
+      "Catálogo con códigos y unidades de venta.",
       "Sistema fuente de stock, reservas y precios.",
       "Zonas de entrega y responsables de despacho.",
-      "Reglas para cambios, anulaciones y revisiÃ³n de pagos."
+      "Reglas para cambios, anulaciones y revisión de pagos."
     ],
-    "exceptions": "Una captura de transferencia no confirma un abono. El flujo puede registrar el comprobante como pendiente, pero el estado pagado debe venir de una fuente autorizada o de conciliaciÃ³n humana. Tampoco se debe descontar stock dos veces por un reintento.",
+    "exceptions": "Una captura de transferencia no confirma un abono. El flujo puede registrar el comprobante como pendiente, pero el estado pagado debe venir de una fuente autorizada o de conciliación humana. Tampoco se debe descontar stock dos veces por un reintento.",
     "metrics": [
       "Pedidos recibidos frente a pedidos registrados.",
-      "Correcciones por producto, cantidad o direcciÃ³n.",
-      "Tiempo desde confirmaciÃ³n hasta preparaciÃ³n."
+      "Correcciones por producto, cantidad o dirección.",
+      "Tiempo desde confirmación hasta preparación."
     ],
-    "pilot": "Empieza con un canal, un catÃ¡logo pequeÃ±o y una zona de entrega. Antes de ampliar, prueba pedidos simultÃ¡neos del Ãºltimo producto, cancelaciones y reenvÃ­os del mismo evento.",
+    "pilot": "Elige un almacén y cinco productos de alta rotación. Prueba con datos ficticios dos pedidos simultáneos de la última caja, una cancelación después de reservar y un cambio de cantidad durante la preparación. Antes de sumar otras sedes, compara las correcciones por cada cien pedidos con las del periodo anterior.",
     "questions": [
       [
-        "Â¿Puedo empezar con una hoja de cÃ¡lculo?",
+        "¿Pueden integrar WhatsApp con el ERP que ya usamos?",
+        "Revisamos si tu versión permite consultar productos, reservar existencias y crear pedidos. Si solo admite importar archivos, podemos preparar una lista de pedidos para que tu equipo la valide antes de cargarla."
+      ],
+      [
+        "¿Qué pasa si un vendedor reenvía un pedido?",
+        "Usamos la referencia del pedido para comprobar si la orden ya existe. Si un cliente vuelve a comprar los mismos productos, se registra una nueva referencia. Así se distingue una recompra de un reenvío."
+      ],
+      [
+        "¿Cuánto cuesta automatizar los pedidos de una distribuidora?",
+        "Para cotizar revisamos los canales de venta, el número de almacenes, las listas de precios y las operaciones disponibles en el ERP. La propuesta distingue la implementación inicial de los gastos recurrentes de mensajería, alojamiento y soporte."
+      ],
+      [
+        "¿Puedo empezar con una hoja de cálculo?",
         "Puede servir para un piloto con volumen y concurrencia controlados. Si varios usuarios modifican existencias, revisamos primero los riesgos de conflicto y la necesidad de un sistema con reservas."
       ],
       [
-        "Â¿Necesito IA para gestionar los pedidos?",
+        "¿Necesito IA para gestionar los pedidos?",
         "No para aplicar reglas de precio o stock. La IA puede ayudar a interpretar consultas; los importes y estados deben validarse contra datos del negocio."
       ]
     ],
@@ -50,61 +62,62 @@ export const sectors = [
       "la-libertad",
       "piura"
     ],
-    "problemHeading": "El pedido cambia mientras almacÃ©n lo prepara",
-    "flowHeading": "De solicitud comercial a orden verificable",
-    "exampleHeading": "Ejemplo: entrega parcial con saldo pendiente",
-    "example": "Un distribuidor recibe un pedido de varias referencias y solo puede despachar parte. El diseÃ±o conserva cantidades solicitadas, aprobadas y entregadas por lÃ­nea. Ventas valida la alternativa con el cliente; operaciones registra el saldo sin abrir una segunda venta ficticia. Una devoluciÃ³n debe enlazarse a la entrega correspondiente.",
-    "tools": "El CRM conserva la negociaciÃ³n; catÃ¡logo y almacÃ©n controlan cÃ³digos, unidades y disponibilidad; n8n intercambia eventos y concilia referencias. Si el transportista no ofrece API, un registro manual con responsable puede mantener el estado sin simular rastreo automÃ¡tico.",
+    "problemHeading": "¿Cuánto stock puede ofrecer tu equipo de ventas?",
+    "flowHeading": "Del pedido por WhatsApp al despacho",
+    "exampleHeading": "Una distribuidora de Trujillo entrega un pedido en dos partes",
+    "example": "Una ferretería de Piura solicita 40 cajas de tornillos. El vendedor acuerda con el comprador enviar 30 ahora y las 10 restantes cuando llegue la reposición. Al salir el primer camión, el sistema registra 30 cajas en tránsito. Cuando la ferretería confirma la recepción, ventas ve 30 entregadas y 10 pendientes de despacho. La segunda guía se vincula al mismo pedido.",
+    "tools": "El sistema de gestión (ERP) controla precios, reservas y salidas. El CRM conserva el acuerdo con el comprador. Con n8n podemos actualizar el estado que ve el vendedor. Si el transportista carece de una conexión automática, el responsable de reparto registra la entrega.",
     "acceptance": [
-      "Un pedido repetido conserva una Ãºnica orden.",
-      "Un cambio de cantidad despuÃ©s de preparar genera revisiÃ³n de almacÃ©n.",
-      "Una entrega parcial conserva saldo y comunicaciÃ³n aprobada."
+      "Un pedido repetido conserva una única orden.",
+      "Un cambio de cantidad después de preparar genera revisión de almacén.",
+      "Una entrega parcial conserva saldo y comunicación aprobada."
     ],
-    "cta": "Revisar el traspaso a almacÃ©n",
-    "ctaText": "Trae un ejemplo de pedido corregido y explica quÃ© sistema confirma existencia, reserva y despacho."
+    "cta": "Cotizar la gestión de pedidos",
+    "whatsappMessage": "Hola, Mavetio. Quiero cotizar la automatización de pedidos por WhatsApp y la integración con mi almacén. ¿Qué información necesitan?",
+    "ctaText": "Cuéntanos cuántos pedidos recibes al día, qué sistema usas para controlar el stock y desde cuántos almacenes despachas. Podemos revisar un pedido ficticio y evaluar la integración de forma remota en todo el Perú."
   },
   {
     "slug": "turismo-y-reservas",
     "name": "Turismo y reservas",
-    "title": "Consultas y cambios de reserva para turismo en PerÃº",
-    "description": "Conecta asesor, disponibilidad y operaciÃ³n turÃ­stica. Automatiza el seguimiento de opciones y cambios con confirmaciones rastreables por servicio.",
-    "intro": "Una reserva debe mantenerse coherente despuÃ©s de cambiar fecha, viajeros o proveedor. Conectamos atenciÃ³n y coordinaciÃ³n para conservar quÃ© estÃ¡ confirmado, quÃ© falta y quÃ© instrucciones siguen vigentes.",
-    "problem": "El viajero puede consultar distintas fechas o servicios antes de decidir. Si cada mensaje se trata como una reserva nueva, se duplican tareas y se pierde el contexto. Conviene separar persona, solicitud de viaje, cotizaciÃ³n y reserva para conservar los cambios sin confundirlos.",
+    "title": "Automatización de reservas para agencias de viajes en Perú",
+    "description": "Conecta WhatsApp, tu CRM y el sistema de reservas de tu agencia. Revisa cómo gestionar cambios de fecha, validar cupos y evitar avisos desactualizados.",
+    "intro": "Si un viajero pide por WhatsApp mover su tour al sábado, ¿quién comprueba los cupos y actualiza el itinerario? En Mavetio diseñamos flujos para que ventas y operaciones trabajen con la misma reserva y sepan qué falta confirmar.",
+    "problem": "Localiza la reserva por su código y registra la fecha solicitada por separado. Comprueba las condiciones del cambio, la disponibilidad y cualquier diferencia de tarifa. Pide al viajero que acepte las nuevas condiciones y verifica la confirmación de cada proveedor antes de emitir el itinerario actualizado.",
     "workflow": [
       [
         "Completar la solicitud",
-        "Recoge fechas, viajeros, idioma y servicio. Comprueba ambigÃ¼edades de fecha y conserva la consulta original para el asesor."
+        "Recoge fechas, viajeros, idioma y servicio. Comprueba ambigüedades de fecha y conserva la consulta original para el asesor."
       ],
       [
         "Validar el servicio",
         "Consulta cupos, condiciones y proveedor. Cuando la respuesta depende de una persona, crea una tarea pendiente y evita presentar el servicio como confirmado."
       ],
       [
-        "AcompaÃ±ar la reserva",
-        "Tras la aprobaciÃ³n, registra la confirmaciÃ³n y prepara indicaciones desde los datos vigentes. Las reprogramaciones deben actualizar las tareas y detener recordatorios antiguos."
+        "Acompañar la reserva",
+        "Tras la aprobación, registra la confirmación y prepara indicaciones desde los datos vigentes. Las reprogramaciones deben actualizar las tareas y detener recordatorios antiguos."
       ]
     ],
     "inputs": [
-      "CatÃ¡logo y condiciones aprobadas por servicio.",
-      "Fuente de disponibilidad y procedimiento de confirmaciÃ³n.",
+      "Catálogo y condiciones aprobadas por servicio.",
+      "Fuente de disponibilidad y procedimiento de confirmación.",
       "Calendario operativo y datos de contacto del responsable.",
       "Reglas de cambios y contenido revisado por idioma."
     ],
-    "exceptions": "Las preguntas que impliquen condiciones especiales o informaciÃ³n no documentada deben pasar al asesor. Un agente no debe inventar cupos, prometer una aprobaciÃ³n de terceros ni improvisar condiciones de cancelaciÃ³n.",
+    "exceptions": "Las preguntas que impliquen condiciones especiales o información no documentada deben pasar al asesor. Un agente no debe inventar cupos, prometer una aprobación de terceros ni improvisar condiciones de cancelación.",
     "metrics": [
       "Solicitudes con datos suficientes para cotizar.",
-      "Tiempo hasta una cotizaciÃ³n validada.",
+      "Tiempo hasta una cotización validada.",
       "Confirmaciones corregidas y recordatorios cancelados a tiempo."
     ],
-    "pilot": "Elige un servicio y un idioma. Prueba solicitudes sin fecha, cambios de nÃºmero de viajeros, cupos agotados y una reprogramaciÃ³n despuÃ©s de haber preparado las indicaciones.",
+    "pilot": "Elige un servicio y un idioma. Prueba solicitudes sin fecha, cambios de número de viajeros, cupos agotados y una reprogramación después de haber preparado las indicaciones.",
     "questions": [
       [
-        "Â¿Puede integrarse con mi sistema de reservas?",
-        "Primero revisamos las operaciones disponibles y sus permisos. Si solo permite lectura, el flujo puede consultar y crear una tarea de confirmaciÃ³n sin escribir reservas."
+        "¿Puede integrarse con mi sistema de reservas?",
+        "Primero revisamos las operaciones disponibles y sus permisos. Si solo permite lectura, el flujo puede consultar y crear una tarea de confirmación sin escribir reservas."
       ],
       [
-        "Â¿Puede responder fuera del horario de la agencia?",
-        "Puede recibir solicitudes y responder con informaciÃ³n aprobada. Debe dejar claro cuÃ¡ndo una confirmaciÃ³n estÃ¡ pendiente de revisiÃ³n del equipo."
+        "¿Puede responder fuera del horario de la agencia?",
+        "Puede recibir solicitudes y responder con información aprobada. Debe dejar claro cuándo una confirmación está pendiente de revisión del equipo."
       ]
     ],
     "service": "agentes-de-inteligencia-artificial",
@@ -113,38 +126,38 @@ export const sectors = [
       "cusco",
       "lima"
     ],
-    "problemHeading": "Una opciÃ³n parcial se comunica como reserva completa",
-    "flowHeading": "Confirmaciones que viajan entre asesor y operaciÃ³n",
+    "problemHeading": "Cómo cambiar las fechas de una reserva directa",
+    "flowHeading": "Del primer mensaje a la confirmación del tour",
     "exampleHeading": "Ejemplo: cambio de fecha con dos proveedores",
-    "example": "Una agencia coordina dos componentes de un viaje. El primero acepta la nueva fecha y el segundo sigue pendiente. El flujo muestra ambas confirmaciones por separado, conserva la opciÃ³n anterior segÃºn el procedimiento acordado y evita enviar un itinerario definitivo hasta resolver el conjunto.",
-    "tools": "La ficha de producto describe condiciones; el sistema de reservas o el proveedor acredita disponibilidad; el CRM conserva la solicitud. n8n coordina pendientes y versiones. Un agente puede orientar desde documentos aprobados, sin sustituir la confirmaciÃ³n del operador.",
+    "example": "Una agencia de Cusco recibe una solicitud para pasar una excursión del viernes al sábado. El guía acepta, pero el transporte sigue pendiente. El asesor ve qué falta y puede responder al viajero con precisión. Si el transportista rechaza el cambio, se abre una tarea para buscar otra opción. Si confirma y el viajero acepta, el equipo actualiza la reserva y sustituye los avisos del viernes.",
+    "tools": "La ficha de producto describe condiciones; el sistema de reservas o el proveedor acredita disponibilidad; el CRM conserva la solicitud. n8n coordina pendientes y versiones. Un agente puede orientar desde documentos aprobados, sin sustituir la confirmación del operador.",
     "acceptance": [
-      "Una fecha ambigua solicita aclaraciÃ³n.",
-      "Un cambio cancela recordatorios de la versiÃ³n anterior.",
-      "Una respuesta tardÃ­a de proveedor no sobrescribe una revisiÃ³n posterior."
+      "Una fecha ambigua solicita aclaración.",
+      "Un cambio cancela recordatorios de la versión anterior.",
+      "Una respuesta tardía de proveedor no sobrescribe una revisión posterior."
     ],
-    "cta": "Revisar mis confirmaciones de reserva",
-    "ctaText": "Elige un servicio turÃ­stico y explica quiÃ©n confirma disponibilidad y cÃ³mo se coordinan modificaciones."
+    "cta": "Evaluar la automatización de mi agencia",
+    "ctaText": "Cuéntanos dónde registras las reservas y cómo coordinas un cambio de fecha. Con un ejemplo sin datos del viajero podemos revisar qué sistemas conectar y qué pasos requieren la aprobación de tu equipo."
   },
   {
     "slug": "servicios-profesionales",
     "name": "Servicios profesionales y B2B",
-    "title": "Propuestas y agenda para servicios profesionales en PerÃº",
-    "description": "Organiza solicitudes B2B, revisiÃ³n de alcance y entrega de trabajo con CRM y n8n. Conserva propuestas aprobadas y cambios separados por proyecto.",
-    "intro": "El especialista necesita recibir una solicitud que pueda evaluar. Automatizamos preparaciÃ³n, asignaciÃ³n y seguimiento para que alcance, aprobaciÃ³n y entrega no dependan de localizar el Ãºltimo mensaje.",
-    "problem": "Una empresa de servicios necesita entender el alcance antes de cotizar. Responder rÃ¡pido con una propuesta equivocada genera retrabajo. Un flujo Ãºtil completa la informaciÃ³n, ordena los adjuntos y distingue las solicitudes estÃ¡ndar de las que requieren evaluaciÃ³n tÃ©cnica.",
+    "title": "Automatización para servicios profesionales en Perú",
+    "description": "Automatiza cotizaciones y seguimiento comercial en tu consultora o estudio contable. Mavetio conecta WhatsApp, agenda y CRM con revisión de tu equipo.",
+    "intro": "¿Quién retoma una cotización cuando el cliente responde por WhatsApp y el asesor está en una reunión? En Mavetio conectamos las consultas de tu estudio o consultora con tu CRM y tu agenda para que cada propuesta tenga un responsable y una fecha de seguimiento.",
+    "problem": "Revisa las últimas diez consultas. Si varias quedaron sin cotizar por falta de datos, empieza por la recepción. Si las propuestas salieron a tiempo y nadie retomó la conversación, empieza por una alerta al asesor. Antes de enviarla, el sistema debe comprobar si el cliente ya respondió o agendó una reunión.",
     "workflow": [
       [
         "Calificar la consulta",
-        "Registra necesidad, plazo y datos mÃ­nimos de contacto. Clasifica por especialidad y solicita los datos faltantes sin descartar automÃ¡ticamente una consulta poco clara."
+        "Registra necesidad, plazo y datos mínimos de contacto. Clasifica por especialidad y solicita los datos faltantes sin descartar automáticamente una consulta poco clara."
       ],
       [
         "Preparar una propuesta",
-        "Genera un borrador desde una plantilla aprobada con alcance, exclusiones y condiciones. Asigna revisiÃ³n de precios y plazos antes de enviar."
+        "Genera un borrador desde una plantilla aprobada con alcance, exclusiones y condiciones. Asigna revisión de precios y plazos antes de enviar."
       ],
       [
         "Coordinar el trabajo",
-        "Cuando la propuesta se acepta, crea tareas y responsables. Conserva la versiÃ³n aceptada y registra cambios de alcance como aprobaciones separadas."
+        "Cuando la propuesta se acepta, crea tareas y responsables. Conserva la versión aceptada y registra cambios de alcance como aprobaciones separadas."
       ]
     ],
     "inputs": [
@@ -153,21 +166,29 @@ export const sectors = [
       "Agenda y responsables por especialidad.",
       "Estados del CRM y reglas de seguimiento comercial."
     ],
-    "exceptions": "Los documentos de un cliente no deben mezclarse con los de otro. Limita el acceso por proyecto y evita que un asistente consulte todas las carpetas sin comprobar identidad y permisos. Los cambios comerciales necesitan aprobaciÃ³n.",
+    "exceptions": "Los documentos de un cliente no deben mezclarse con los de otro. Limita el acceso por proyecto y evita que un asistente consulte todas las carpetas sin comprobar identidad y permisos. Los cambios comerciales necesitan aprobación.",
     "metrics": [
       "Tiempo hasta asignar un especialista.",
-      "Propuestas que requieren correcciÃ³n de alcance.",
-      "Oportunidades abiertas sin prÃ³xima acciÃ³n."
+      "Propuestas que requieren corrección de alcance.",
+      "Oportunidades abiertas sin próxima acción."
     ],
-    "pilot": "Prueba un tipo de solicitud frecuente. Conecta formulario, registro comercial y borrador de propuesta; conserva la aprobaciÃ³n humana. Incluye solicitudes duplicadas y cambios de requerimientos en las pruebas.",
+    "pilot": "Elige un servicio frecuente y prueba el flujo con datos ficticios. Haz que un cliente reserve una reunión justo antes del recordatorio y que otro acepte una cotización anterior. En el primer caso, el aviso debe cancelarse. En el segundo, el asesor debe revisar la versión antes de iniciar el trabajo.",
     "questions": [
       [
-        "Â¿La IA puede calcular el precio del servicio?",
-        "Puede organizar la informaciÃ³n para cotizar, pero el precio debe derivarse de reglas y tarifas aprobadas. Los trabajos fuera de catÃ¡logo pasan a evaluaciÃ³n."
+        "¿Podemos empezar si llevamos las cotizaciones en Excel?",
+        "Sí. Podemos partir de una hoja con un código por propuesta, responsable, estado y próxima acción. Revisamos dónde se guarda y quién puede editarla para definir si conviene conectarla directamente o importar los registros."
       ],
       [
-        "Â¿Se integra con nuestro CRM actual?",
-        "Depende de las funciones y permisos de su API. Revisamos creaciÃ³n de oportunidades, campos personalizados y asignaciÃ³n antes de definir el alcance."
+        "¿Qué necesitan para cotizar la automatización?",
+        "Indícanos cuántas consultas reciben al mes, por qué canales llegan y quién aprueba los presupuestos. Una plantilla vacía y un ejemplo ficticio de seguimiento ayudan a estimar las integraciones y las pruebas necesarias."
+      ],
+      [
+        "¿La IA puede calcular el precio del servicio?",
+        "Puede organizar la información para cotizar, pero el precio debe derivarse de reglas y tarifas aprobadas. Los trabajos fuera de catálogo pasan a evaluación."
+      ],
+      [
+        "¿Se integra con nuestro CRM actual?",
+        "Depende de las funciones y permisos de su API. Revisamos creación de oportunidades, campos personalizados y asignación antes de definir el alcance."
       ]
     ],
     "service": "automatizacion-con-n8n",
@@ -176,61 +197,62 @@ export const sectors = [
       "arequipa",
       "lima"
     ],
-    "problemHeading": "El trabajo empieza con un alcance que nadie cerrÃ³",
-    "flowHeading": "Del requerimiento al proyecto con versiÃ³n aceptada",
-    "exampleHeading": "Ejemplo: ampliaciÃ³n despuÃ©s de aceptar una propuesta",
-    "example": "Un cliente acepta el alcance inicial y luego agrega una visita tÃ©cnica. El flujo registra el cambio como solicitud separada, identifica su efecto en agenda y prepara revisiÃ³n comercial. La versiÃ³n aceptada se conserva; el nuevo trabajo no se incorpora silenciosamente a las tareas originales.",
-    "tools": "El CRM mantiene la oportunidad; el repositorio autorizado guarda versiones; calendario y gestor de tareas coordinan la entrega. n8n conecta estados y Python puede transformar formatos. Los permisos por proyecto se verifican antes de recuperar documentos.",
+    "problemHeading": "¿Qué conviene automatizar primero en tu estudio o consultora?",
+    "flowHeading": "De la consulta por WhatsApp a la propuesta aprobada",
+    "exampleHeading": "Cómo cotizar un servicio contable mensual",
+    "example": "Una pyme de Lima pide una cotización por WhatsApp. El estudio solicita el volumen mensual de comprobantes y el número de trabajadores. Con esos datos, el sistema prepara un borrador en soles para que el contador revise los honorarios. Si la empresa también pide regularizar meses anteriores, esa tarea se cotiza por separado. Al aceptar la propuesta mensual, el cliente recibe una invitación para coordinar el inicio del servicio.",
+    "tools": "El CRM guarda el estado de la propuesta y el asesor asignado. Con n8n podemos consultar la agenda antes de programar un aviso y detener el seguimiento cuando se registra una aceptación. El contador decide qué servicios incluye cada tarifa y autoriza el envío.",
     "acceptance": [
       "Un adjunto sin referencia no se asigna al proyecto equivocado.",
-      "Un cambio de alcance vuelve a revisiÃ³n antes de generar compromisos.",
-      "El equipo recibe la versiÃ³n aceptada y sus exclusiones."
+      "Un cambio de alcance vuelve a revisión antes de generar compromisos.",
+      "El equipo recibe la versión aceptada y sus exclusiones."
     ],
-    "cta": "Revisar cÃ³mo aprobamos propuestas",
-    "ctaText": "Comparte la estructura de una propuesta y el paso donde suelen aparecer cambios o documentos contradictorios."
+    "cta": "Cotizar la automatización de mi proceso comercial",
+    "whatsappMessage": "Hola, Mavetio. Quiero cotizar la automatización de consultas y propuestas para mi empresa de servicios profesionales.",
+    "ctaText": "Cuéntanos qué servicio ofreces, dónde registras las consultas y en qué paso se detienen las propuestas. Podemos revisar el proceso de forma remota desde cualquier región del Perú."
   },
   {
     "slug": "academias-y-formacion",
-    "name": "Academias y formaciÃ³n",
+    "name": "Academias y formación",
     "title": "Convocatorias e inscripciones conectadas para academias",
-    "description": "Relaciona programas, grupos e interesados en tu academia de PerÃº. Automatiza orientaciÃ³n y pendientes sin anticipar matrÃ­culas ni confirmaciones de pago.",
-    "intro": "El interÃ©s de una persona puede cambiar de programa o grupo antes de inscribirse. DiseÃ±amos un registro que conserve esa decisiÃ³n y detenga seguimientos antiguos cuando se modifica la solicitud.",
-    "problem": "Un interesado puede consultar varios programas, cambiar de horario o esperar una nueva convocatoria. Si solo se conserva su telÃ©fono en una hoja, es difÃ­cil saber quÃ© se le ofreciÃ³ y quÃ© sigue pendiente. La automatizaciÃ³n debe relacionar contacto, programa, grupo y estado administrativo.",
+    "description": "Relaciona programas, grupos e interesados en tu academia de Perú. Automatiza orientación y pendientes sin anticipar matrículas ni confirmaciones de pago.",
+    "intro": "El interés de una persona puede cambiar de programa o grupo antes de inscribirse. Diseñamos un registro que conserve esa decisión y detenga seguimientos antiguos cuando se modifica la solicitud.",
+    "problem": "Un interesado puede consultar varios programas, cambiar de horario o esperar una nueva convocatoria. Si solo se conserva su teléfono en una hoja, es difícil saber qué se le ofreció y qué sigue pendiente. La automatización debe relacionar contacto, programa, grupo y estado administrativo.",
     "workflow": [
       [
-        "Orientar con informaciÃ³n vigente",
+        "Orientar con información vigente",
         "Consulta la ficha del programa y de su convocatoria. Distingue modalidad, sede, fechas y horarios; los cambios deben actualizar la fuente antes de que el asistente vuelva a responder."
       ],
       [
         "Registrar y dar seguimiento",
-        "Crea una solicitud por programa de interÃ©s y evita duplicados del mismo evento. Asigna asesor, conserva preferencias de horario y detÃ©n seguimientos cuando la persona decline continuar."
+        "Crea una solicitud por programa de interés y evita duplicados del mismo evento. Asigna asesor, conserva preferencias de horario y detén seguimientos cuando la persona decline continuar."
       ],
       [
-        "Validar la inscripciÃ³n",
-        "Consulta cupos y registra preinscripciÃ³n, documentaciÃ³n y pago como estados separados. La matrÃ­cula solo se confirma cuando el centro valida los requisitos y la operaciÃ³n."
+        "Validar la inscripción",
+        "Consulta cupos y registra preinscripción, documentación y pago como estados separados. La matrícula solo se confirma cuando el centro valida los requisitos y la operación."
       ]
     ],
     "inputs": [
-      "CatÃ¡logo de programas y convocatorias con responsables de actualizaciÃ³n.",
+      "Catálogo de programas y convocatorias con responsables de actualización.",
       "Grupos, horarios, modalidad y cupos autorizados.",
-      "Estados administrativos y reglas de confirmaciÃ³n.",
+      "Estados administrativos y reglas de confirmación.",
       "Procedimiento para verificar pagos y tratar cambios de grupo."
     ],
-    "exceptions": "El agente no decide admisiones ni evaluaciones acadÃ©micas. Si se requieren datos de menores o documentos personales, define primero un proceso adecuado de recepciÃ³n y acceso con el responsable del centro; no se necesitan para responder preguntas generales sobre horarios.",
+    "exceptions": "El agente no decide admisiones ni evaluaciones académicas. Si se requieren datos de menores o documentos personales, define primero un proceso adecuado de recepción y acceso con el responsable del centro; no se necesitan para responder preguntas generales sobre horarios.",
     "metrics": [
       "Consultas con programa y convocatoria identificados.",
-      "Tiempo hasta una orientaciÃ³n vÃ¡lida o atenciÃ³n del asesor.",
+      "Tiempo hasta una orientación válida o atención del asesor.",
       "Preinscripciones pendientes y confirmaciones corregidas."
     ],
-    "pilot": "Selecciona un programa con una convocatoria abierta. Prueba cupos agotados, horarios modificados, reenvÃ­os y cambios de grupo. Verifica que las comunicaciones antiguas se detengan cuando se actualice la solicitud.",
+    "pilot": "Selecciona un programa con una convocatoria abierta. Prueba cupos agotados, horarios modificados, reenvíos y cambios de grupo. Verifica que las comunicaciones antiguas se detengan cuando se actualice la solicitud.",
     "questions": [
       [
-        "Â¿Puede atender consultas sobre distintos programas?",
-        "SÃ­, si cada programa tiene informaciÃ³n separada y vigente. Si la pregunta no permite identificar el curso, el asistente debe pedir aclaraciÃ³n antes de responder."
+        "¿Puede atender consultas sobre distintos programas?",
+        "Sí, si cada programa tiene información separada y vigente. Si la pregunta no permite identificar el curso, el asistente debe pedir aclaración antes de responder."
       ],
       [
-        "Â¿Necesito reemplazar mi sistema acadÃ©mico?",
-        "No necesariamente. Revisamos los accesos del sistema actual y podemos comenzar con el registro comercial y tareas de validaciÃ³n, sin escribir matrÃ­culas automÃ¡ticamente."
+        "¿Necesito reemplazar mi sistema académico?",
+        "No necesariamente. Revisamos los accesos del sistema actual y podemos comenzar con el registro comercial y tareas de validación, sin escribir matrículas automáticamente."
       ]
     ],
     "service": "agentes-de-inteligencia-artificial",
@@ -239,38 +261,38 @@ export const sectors = [
       "junin",
       "lima"
     ],
-    "problemHeading": "El catÃ¡logo cambia y atenciÃ³n conserva el dato anterior",
-    "flowHeading": "De pregunta sobre un programa a validaciÃ³n administrativa",
-    "exampleHeading": "Ejemplo: cambio de grupo despuÃ©s de preinscribirse",
-    "example": "Una persona elige otro horario cuando ya se prepararon indicaciones. El flujo verifica el grupo solicitado, conserva la solicitud anterior y pide validaciÃ³n del traslado. Solo despuÃ©s actualiza estado, tareas y comunicaciones, sin contabilizar dos matrÃ­culas.",
-    "tools": "El catÃ¡logo mantiene fichas por convocatoria; el CRM registra preferencias; el sistema acadÃ©mico confirma estados administrativos. n8n coordina eventos y un agente consulta contenido vigente. Si no hay acceso de escritura al sistema, la validaciÃ³n queda como tarea humana.",
+    "problemHeading": "El catálogo cambia y atención conserva el dato anterior",
+    "flowHeading": "De pregunta sobre un programa a validación administrativa",
+    "exampleHeading": "Ejemplo: cambio de grupo después de preinscribirse",
+    "example": "Una persona elige otro horario cuando ya se prepararon indicaciones. El flujo verifica el grupo solicitado, conserva la solicitud anterior y pide validación del traslado. Solo después actualiza estado, tareas y comunicaciones, sin contabilizar dos matrículas.",
+    "tools": "El catálogo mantiene fichas por convocatoria; el CRM registra preferencias; el sistema académico confirma estados administrativos. n8n coordina eventos y un agente consulta contenido vigente. Si no hay acceso de escritura al sistema, la validación queda como tarea humana.",
     "acceptance": [
       "Una convocatoria cerrada deja de ofrecerse.",
-      "El Ãºltimo cupo solicitado por dos personas requiere una reserva consistente.",
-      "Reenviar un comprobante no confirma pago ni crea otra inscripciÃ³n."
+      "El último cupo solicitado por dos personas requiere una reserva consistente.",
+      "Reenviar un comprobante no confirma pago ni crea otra inscripción."
     ],
-    "cta": "Revisar el recorrido de una inscripciÃ³n",
-    "ctaText": "Indica quÃ© sistema controla grupos y cupos y quiÃ©n valida los requisitos antes de confirmar."
+    "cta": "Revisar el recorrido de una inscripción",
+    "ctaText": "Indica qué sistema controla grupos y cupos y quién valida los requisitos antes de confirmar."
   },
   {
     "slug": "clinicas-y-odontologia",
     "name": "Clínicas y centros dentales",
-    "title": "Agenda y seguimiento para clínicas y centros dentales en Perú",
-    "description": "Una agenda confirmada sin perder el contexto del paciente. Captación, vista de pendientes y seguimiento con Mavetio IA Partner en Perú.",
-    "intro": "Conecta captación, agenda y seguimiento para clínicas y centros dentales. Cada solicitud conserva responsable, estado y próxima acción.",
-    "problem": "Una consulta por WhatsApp puede perderse entre horarios, presupuestos y confirmaciones. El objetivo es que recepción sepa qué cita espera respuesta y qué presupuesto puede seguir, sin mezclar atención comercial con decisiones clínicas.",
+    "title": "Automatización de agenda clínica y citas en Perú",
+    "description": "Conecta la agenda de tu clínica o consultorio dental con WhatsApp. Cotiza con Mavetio la automatización de confirmaciones, cambios de cita y recordatorios.",
+    "intro": "¿Recepción revisa cada chat para saber quién confirmó su cita? En Mavetio conectamos WhatsApp con la agenda de clínicas y consultorios dentales en Perú para que tu equipo vea qué horarios están confirmados y qué solicitudes necesitan una llamada.",
+    "problem": "Un paciente responde «el viernes por la tarde» cuando hay dos horarios disponibles. Si el sistema interpreta esa respuesta como una confirmación, recepción podría reservar el turno equivocado. El flujo debe pedir la hora exacta y volver a comprobar el cupo antes de guardar la cita.",
     "workflow": [
       [
-        "Recepción de consulta y disponibilidad",
-        "Registra origen, referencia y los datos mínimos para atender."
+        "Consultar horarios por sede",
+        "Recoge la sede y la franja horaria preferidas. Si la agenda permite consultar disponibilidad, ofrece horarios libres. Si requiere revisión manual, asigna la solicitud a recepción.",
       ],
       [
-        "Confirmación de cita y revisión del equipo",
-        "El equipo revisa la información y confirma las condiciones aplicables."
+        "Confirmar la reserva",
+        "Cuando el paciente elige una hora, verifica que siga libre. Envía la fecha, hora y sede solo cuando la agenda o el responsable de recepción confirme el registro.",
       ],
       [
-        "Seguimiento de presupuesto autorizado",
-        "Conserva el acuerdo, responsable y siguiente contacto."
+        "Actualizar los recordatorios",
+        "Antes de cada aviso, comprueba el horario vigente y la autorización de contacto. Si la cita se canceló o cambió de fecha, descarta el recordatorio anterior.",
       ]
     ],
     "inputs": [
@@ -282,62 +304,71 @@ export const sectors = [
     "exceptions": "No recopiles diagnósticos en formularios comerciales abiertos. Las decisiones clínicas corresponden al profesional y el seguimiento requiere autorización.",
     "metrics": [
       "Tiempo hasta respuesta útil de recepción.",
-      "Citas confirmadas y reprogramadas sobre citas elegibles.",
-      "Inasistencias registradas, sin atribuir reducción por defecto.",
-      "Presupuestos con seguimiento autorizado completado."
+      "Solicitudes pendientes de confirmación al cierre del día.",
+      "Inasistencias sobre el total de citas programadas, excluidas las canceladas.",
+      "Recordatorios enviados con una fecha u hora desactualizada."
     ],
-    "pilot": "Define una línea de base antes de comenzar. En los primeros 30 días acordados, revisa estos indicadores con volumen y horarios comparables; incluye correcciones y supervisión antes de ampliar.",
+    "pilot": "Empieza con una sede y una agenda. Usa citas ficticias para probar una cancelación, dos solicitudes para la misma hora y una reprogramación minutos antes del aviso. Después compara turnos de recepción con horarios y volúmenes similares para medir cuánto trabajo manual queda.",
     "questions": [
+      [
+        "¿Puedo mantener el software de agenda que usa mi clínica?",
+        "Revisamos si permite consultar horarios, registrar citas y recibir cambios. Si solo permite leer la disponibilidad, podemos preparar la solicitud y dejar la reserva final a cargo de recepción."
+      ],
+      [
+        "¿Cuánto cuesta automatizar las citas por WhatsApp?",
+        "Para cotizar revisamos el número de sedes y agendas, el volumen mensual de citas y las opciones de integración del software. Separamos la configuración inicial de los gastos recurrentes de mensajería y soporte."
+      ],
       [
         "¿Puede el asistente recomendar tratamientos?",
         "El alcance propuesto es administrativo. Las recomendaciones, urgencias y cambios de tratamiento se derivan al profesional según el procedimiento del centro."
       ],
       [
-        "¿Cómo se confirma una cita?",
-        "La confirmación debe venir de la agenda autorizada. Una conversación o una preferencia horaria no bloquea un espacio por sí sola."
+        "¿Qué ocurre si dos pacientes solicitan el mismo turno?",
+        "La agenda debe aceptar una sola reserva. Si el turno ya se ocupó, se ofrecen alternativas. Si la conexión falla y no se puede verificar el resultado, recepción revisa el registro antes de repetir la operación."
       ],
       [
         "¿Se puede reactivar a todos los pacientes?",
         "Revisa finalidad y autorización. Respeta bajas y evita incluir detalles clínicos en mensajes de seguimiento."
       ]
     ],
-    "service": "automatizacion-con-n8n",
-    "article": "reactivar-clientes-inactivos-sin-spam-peru",
+    "service": "whatsapp-api-oficial",
+    "article": "pruebas-aceptacion-automatizacion-peru",
     "regions": [
       "lima"
     ],
-    "problemHeading": "La consulta atendida necesita continuidad",
-    "flowHeading": "Entrada, revisión y siguiente acción",
-    "exampleHeading": "Flujo de referencia",
-    "example": "Una persona solicita una cita. Recepción valida disponibilidad y datos mínimos, confirma la reserva y registra si requiere recordatorio autorizado. Un presupuesto pendiente vuelve al responsable clínico si cambia el tratamiento; el asistente no modifica indicaciones.",
-    "tools": "Captación por WhatsApp y web, vista de trabajo con responsables y contador de indicadores. El sistema fuente conserva las decisiones confirmadas.",
+    "problemHeading": "Cómo evitar confusiones al agendar citas por WhatsApp",
+    "flowHeading": "De la primera consulta al recordatorio de cita",
+    "exampleHeading": "Cambio de cita en un consultorio dental de Lima",
+    "example": "Una persona con cita el martes en Miraflores pide cambiarla al jueves en Surco. Recepción comprueba que el odontólogo atienda ese día en la segunda sede. Una vez registrado el cambio, el sistema cancela el aviso del martes y prepara el del jueves con la dirección de Surco. Si falta confirmar el nuevo horario, recepción conserva la solicitud pendiente y revisa la cita original.",
+    "tools": "La agenda conserva el horario y la sede de cada cita. WhatsApp recibe las respuestas del paciente y n8n coordina los avisos. Recepción resuelve mensajes ambiguos y revisa los cambios que el sistema no puede confirmar.",
     "acceptance": [
-      "Cada solicitud tiene responsable.",
-      "Un caso incompleto solicita revisión.",
+      "Dos solicitudes para la misma hora generan una sola reserva confirmada.",
+      "Una cita reprogramada deja de generar avisos del turno anterior.",
       "El seguimiento se detiene al retirarse la autorización."
     ],
-    "cta": "Evaluar el recorrido de clínicas y centros dentales",
-    "ctaText": "Revisemos un ejemplo anonimizado y las decisiones de tu equipo."
+    "cta": "Cotizar la automatización de citas",
+    "whatsappMessage": "Hola, Mavetio. Quiero cotizar la integración de WhatsApp con la agenda de mi clínica. ¿Qué datos técnicos necesitan?",
+    "ctaText": "Indícanos qué agenda utilizas, cuántas sedes tienes y cuántas citas coordinas al mes. Podemos evaluar la integración de forma remota en todo el Perú. Para esta consulta usa ejemplos ficticios y evita enviar datos de pacientes."
   },
   {
     "slug": "inmobiliarias",
     "name": "Inmobiliarias y corredoras",
-    "title": "Seguimiento de leads y visitas para inmobiliarias en Perú",
-    "description": "Cada consulta de inmueble con asesor y siguiente visita. Captación, vista de pendientes y seguimiento con Mavetio IA Partner en Perú.",
-    "intro": "Conecta captación, agenda y seguimiento para inmobiliarias y corredoras. Cada solicitud conserva responsable, estado y próxima acción.",
-    "problem": "Una consulta de anuncio llega sin referencia de inmueble o queda repartida entre dos asesores. El cliente repite presupuesto y distrito mientras nadie confirma disponibilidad. La integración debe relacionar origen, inmueble y responsable.",
+    "title": "Automatización para inmobiliarias en Perú con WhatsApp y CRM",
+    "description": "Conecta WhatsApp con tu CRM inmobiliario. Asigna consultas de anuncios a tus asesores, coordina visitas y da seguimiento a cada inmueble. Cotiza con Mavetio.",
+    "intro": "¿Un interesado pregunta por dos departamentos y recibe llamadas de dos asesores? En Mavetio conectamos WhatsApp, tu web y el CRM para que tu equipo vea qué inmuebles le interesan, quién lo atiende y cuándo retomar la conversación.",
+    "problem": "Un mensaje repetido y una segunda propiedad de interés requieren respuestas distintas. Si el portal reenvía la misma consulta, basta con un registro. Si la persona pregunta por otro departamento, conviene conservar ambos códigos de inmueble en su ficha. Así el asesor puede comparar opciones sin pedirle de nuevo su presupuesto.",
     "workflow": [
       [
-        "Consulta de anuncio y propiedad de interés",
-        "Registra origen, referencia y los datos mínimos para atender."
+        "Identificar el anuncio",
+        "Recoge el enlace o código del inmueble y el canal de origen. Si llega un mensaje como «¿sigue disponible?» sin referencia, pide el enlace antes de responder sobre una propiedad.",
       ],
       [
-        "Presupuesto, distrito y requisitos de búsqueda",
-        "El equipo revisa la información y confirma las condiciones aplicables."
+        "Asignar la consulta en el CRM",
+        "Busca si hay un asesor a cargo. Para contactos nuevos, aplica las reglas de reparto por distrito o proyecto. Registra si buscan alquilar o comprar y conserva el monto y la moneda del presupuesto.",
       ],
       [
-        "Visita coordinada con el asesor responsable",
-        "Conserva el acuerdo, responsable y siguiente contacto."
+        "Coordinar la visita y el seguimiento",
+        "El asesor verifica el estado del inmueble y acuerda un horario. Con la visita confirmada, el flujo programa el aviso autorizado. Después, el asesor registra si se realizó y qué opciones pidió el interesado.",
       ]
     ],
     "inputs": [
@@ -353,58 +384,67 @@ export const sectors = [
       "Visitas coordinadas frente a visitas realizadas.",
       "Oportunidades sin próxima acción."
     ],
-    "pilot": "Define una línea de base antes de comenzar. En los primeros 30 días acordados, revisa estos indicadores con volumen y horarios comparables; incluye correcciones y supervisión antes de ampliar.",
+    "pilot": "Elige un proyecto y un canal de entrada. Con datos ficticios, reenvía una consulta, pregunta por un segundo inmueble y cancela una visita. Comprueba qué ve el corredor en cada paso. Al pasar a consultas reales, compara semanas con un volumen de anuncios similar y revisa qué contactos quedaron sin atender.",
     "questions": [
+      [
+        "¿Pueden conectar los portales inmobiliarios que ya usamos?",
+        "Revisamos cómo entrega las consultas cada portal y qué permite tu cuenta. Si el portal envía avisos por correo, podemos evaluar una muestra sin datos personales para comprobar si incluye el código del inmueble y una referencia de la consulta."
+      ],
+      [
+        "¿Cuánto cuesta automatizar el seguimiento inmobiliario?",
+        "Para cotizar revisamos el número de canales, las reglas de reparto entre corredores y las funciones disponibles en tu CRM. Separamos la implementación inicial de los gastos recurrentes de mensajería, herramientas y soporte."
+      ],
       [
         "¿La IA puede confirmar que un inmueble está disponible?",
         "Solo puede comunicar el estado que devuelva una fuente autorizada y vigente. Si hay incertidumbre, el asesor debe confirmarlo."
       ],
       [
         "¿Cómo se evita asignar la misma consulta a dos asesores?",
-        "Relaciona contacto y oportunidad, conserva origen y aplica una regla explícita de propietario; las reasignaciones deben dejar historial."
+        "Antes de asignar, el flujo busca el contacto y el inmueble en el CRM. Si ya hay un asesor responsable, le avisa. Si otro corredor debe intervenir, la reasignación queda registrada con fecha y motivo."
       ],
       [
         "¿Puede aprobar financiamiento?",
         "No. Puede registrar una preferencia o estado declarado y derivar al profesional correspondiente."
       ]
     ],
-    "service": "automatizacion-con-n8n",
+    "service": "whatsapp-api-oficial",
     "article": "speed-to-lead-whatsapp-peru",
     "regions": [
       "lima"
     ],
-    "problemHeading": "La consulta atendida necesita continuidad",
-    "flowHeading": "Entrada, revisión y siguiente acción",
-    "exampleHeading": "Flujo de referencia",
-    "example": "Un interesado pregunta por un anuncio. El sistema relaciona la propiedad y solicita preferencias de distrito, presupuesto y modalidad de búsqueda si faltan. El asesor confirma disponibilidad y agenda una visita. El estado de financiamiento se registra como dato declarado, sin simular una evaluación crediticia.",
-    "tools": "Captación por WhatsApp y web, vista de trabajo con responsables y contador de indicadores. El sistema fuente conserva las decisiones confirmadas.",
+    "problemHeading": "Cómo registrar prospectos sin duplicar el seguimiento",
+    "flowHeading": "Del anuncio a la visita inmobiliaria",
+    "exampleHeading": "Dos departamentos en Lima y una sola visita",
+    "example": "Una persona busca alquilar por hasta S/ 2 500 al mes. Consulta un anuncio de Jesús María por la web y envía por WhatsApp otro de Pueblo Libre. Tras verificar que se trata del mismo contacto, el asesor revisa ambas fichas. El primer departamento ya está reservado. El interesado elige visitar el segundo el sábado y el asesor confirma el horario. Solo esa visita genera un recordatorio.",
+    "tools": "El catálogo indica qué inmuebles están disponibles. El CRM conserva las preferencias y el asesor responsable. La agenda registra el horario confirmado. Si el propietario retira el anuncio antes de una visita, el flujo pausa el recordatorio y avisa al corredor para que contacte al interesado.",
     "acceptance": [
-      "Cada solicitud tiene responsable.",
-      "Un caso incompleto solicita revisión.",
-      "El seguimiento se detiene al retirarse la autorización."
+      "Reenviar una consulta del mismo anuncio conserva un único responsable.",
+      "Una segunda propiedad queda vinculada al contacto sin borrar la primera.",
+      "Cancelar una visita o retirar el permiso de contacto detiene los avisos programados."
     ],
-    "cta": "Evaluar el recorrido de inmobiliarias y corredoras",
-    "ctaText": "Revisemos un ejemplo anonimizado y las decisiones de tu equipo."
+    "cta": "Cotizar mi integración inmobiliaria",
+    "whatsappMessage": "Hola, Mavetio. Quiero cotizar la integración de WhatsApp y mi CRM para gestionar consultas inmobiliarias y visitas. ¿Qué información necesitan?",
+    "ctaText": "Cuéntanos dónde publicas los inmuebles, qué CRM utilizas y cuántos asesores reciben consultas. Podemos revisar un anuncio de ejemplo y definir una primera prueba de forma remota en todo el Perú."
   },
   {
     "slug": "servicios-tecnicos-e-instalaciones",
     "name": "Servicios técnicos e instalaciones",
-    "title": "Cotizaciones y visitas para servicios técnicos e instalaciones en Perú",
-    "description": "De las fotos del problema a una visita bien preparada. Captación, vista de pendientes y seguimiento con Mavetio IA Partner en Perú.",
-    "intro": "Conecta captación, agenda y seguimiento para servicios técnicos e instalaciones. Cada solicitud conserva responsable, estado y próxima acción.",
-    "problem": "El técnico recibe fotos incompletas, ventas promete un precio y la agenda no refleja los recursos disponibles. El recorrido debe separar consulta, evaluación, presupuesto aprobado y orden lista para ejecutar.",
+    "title": "Automatización para empresas de servicio técnico en Perú",
+    "description": "Conecta WhatsApp, cotizaciones y órdenes de trabajo con Mavetio. Asigna técnicos por zona y coordina visitas de mantenimiento e instalación en Perú.",
+    "intro": "¿Tu coordinador busca en los chats qué presupuesto aprobó el cliente y qué técnico quedó a cargo? En Mavetio conectamos WhatsApp con tu agenda y tu sistema de órdenes de trabajo para que ventas y operaciones consulten la misma información antes de enviar una cuadrilla.",
+    "problem": "Un cliente puede aceptar la visita de diagnóstico y decidir después si autoriza la reparación. Registramos por separado qué visita confirmó, qué versión del presupuesto aceptó y qué trabajos quedan pendientes. Así, el técnico sabe qué puede ejecutar al llegar.",
     "workflow": [
       [
-        "Solicitud con ubicación y fotografías pertinentes",
-        "Registra origen, referencia y los datos mínimos para atender."
+        "Recibir la solicitud por WhatsApp",
+        "Pide el distrito, el tipo de equipo y el servicio solicitado. Si el cliente envía una foto después, vincúlala a la solicitud abierta para que el técnico reciba los datos juntos.",
       ],
       [
-        "Revisión técnica y alcance de visita",
-        "El equipo revisa la información y confirma las condiciones aplicables."
+        "Preparar y aprobar la cotización",
+        "El especialista decide si necesita una inspección. El sistema reúne materiales y mano de obra en un borrador y registra qué versión revisó el equipo y cuál aceptó el cliente.",
       ],
       [
-        "Presupuesto aprobado y orden asignada",
-        "Conserva el acuerdo, responsable y siguiente contacto."
+        "Asignar la orden de trabajo",
+        "Filtra técnicos por cobertura, especialidad y horario. Una vez que el coordinador verifica materiales y disponibilidad, el cliente recibe la confirmación y la cuadrilla recibe la orden.",
       ]
     ],
     "inputs": [
@@ -417,11 +457,19 @@ export const sectors = [
     "metrics": [
       "Solicitudes con información suficiente para evaluar.",
       "Tiempo hasta presupuesto revisado.",
-      "Presupuestos corregidos después del envío.",
-      "Visitas confirmadas con técnico y recursos."
+      "Visitas reprogramadas por falta de materiales o personal.",
+      "Órdenes abiertas sin responsable o sin fecha de revisión."
     ],
-    "pilot": "Define una línea de base antes de comenzar. En los primeros 30 días acordados, revisa estos indicadores con volumen y horarios comparables; incluye correcciones y supervisión antes de ampliar.",
+    "pilot": "Elige una zona y un tipo de servicio frecuente. Prueba con datos ficticios una solicitud incompleta, un presupuesto que cambia después de aprobarse y una segunda visita por falta de repuesto. Compara luego el tiempo de cotización y las reprogramaciones con un periodo de carga similar.",
     "questions": [
+      [
+        "¿Podemos empezar si llevamos las órdenes en Excel?",
+        "Sí. Primero revisamos cómo identifican cada orden y quién actualiza la hoja. Si el archivo permite una conexión estable, podemos empezar por avisar de órdenes pendientes. Si varios técnicos necesitan editar a la vez, evaluamos cómo evitar que sobrescriban cambios."
+      ],
+      [
+        "¿Cuánto cuesta automatizar un servicio técnico?",
+        "Para cotizar revisamos cuántas órdenes gestionas al mes, cómo distribuyes las visitas y qué herramientas usas. Conectar una agenda y enviar avisos tiene un alcance distinto a desarrollar una aplicación para registrar materiales y conformidades desde el campo."
+      ],
       [
         "¿Las fotos bastan para presupuestar?",
         "Depende del trabajo. El especialista determina si hace falta una visita o medición antes de confirmar precio y seguridad."
@@ -440,17 +488,18 @@ export const sectors = [
     "regions": [
       "lima"
     ],
-    "problemHeading": "La consulta atendida necesita continuidad",
-    "flowHeading": "Entrada, revisión y siguiente acción",
-    "exampleHeading": "Flujo de referencia",
-    "example": "Llega una solicitud con fotografías y zona. El equipo detecta que falta una medida y pide aclaración. El especialista define si corresponde visita y valida el presupuesto; al aceptarse, operaciones confirma técnico, materiales y horario antes de comunicar la fecha.",
-    "tools": "Captación por WhatsApp y web, vista de trabajo con responsables y contador de indicadores. El sistema fuente conserva las decisiones confirmadas.",
+    "problemHeading": "Cómo distinguir una visita de diagnóstico de una reparación aprobada",
+    "flowHeading": "De la consulta por WhatsApp a la orden de trabajo",
+    "exampleHeading": "Mantenimiento de aire acondicionado en Lima",
+    "example": "Una oficina de San Isidro solicita mantenimiento para tres equipos. Durante la visita, el técnico identifica que uno requiere un repuesto. Registra el mantenimiento realizado y deja la reparación pendiente en la misma orden. El cliente recibe una cotización adicional. Cuando la acepta y almacén confirma el repuesto, el coordinador programa la segunda visita.",
+    "tools": "WhatsApp recoge la solicitud y la agenda muestra los turnos disponibles. Con n8n podemos vincular cada visita al código de la orden, avisar a compras si falta un material y recordar al coordinador qué trabajos esperan aprobación.",
     "acceptance": [
-      "Cada solicitud tiene responsable.",
-      "Un caso incompleto solicita revisión.",
-      "El seguimiento se detiene al retirarse la autorización."
+      "Reenviar una aprobación genera una sola orden de trabajo.",
+      "Una segunda visita conserva el historial de la primera intervención.",
+      "Al cambiar la fecha se cancela el recordatorio anterior."
     ],
-    "cta": "Evaluar el recorrido de servicios técnicos e instalaciones",
-    "ctaText": "Revisemos un ejemplo anonimizado y las decisiones de tu equipo."
+    "cta": "Cotizar mi automatización",
+    "whatsappMessage": "Hola, Mavetio. Quiero automatizar las cotizaciones y órdenes de trabajo de mi empresa de servicio técnico. ¿Qué información necesitan para preparar una propuesta?",
+    "ctaText": "Cuéntanos qué equipos atiendes, cuántas visitas coordinas por semana y dónde registras las órdenes. Podemos evaluar el proceso de forma remota en todo el Perú con una orden de ejemplo sin datos de clientes."
   }
 ] as const;

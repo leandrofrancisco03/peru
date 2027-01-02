@@ -1,9 +1,112 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { sectors } from '../../data/sectors';
-import { absoluteUrl } from '../../lib/site';
-const schema = { '@type': 'CollectionPage', '@id': absoluteUrl('/sectores#collection'), name: 'Soluciones de automatización por sector', mainEntity: { '@type': 'ItemList', itemListElement: sectors.map((s,i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: absoluteUrl('/sectores/' + s.slug) })) } };
+import { absoluteUrl, faqSchema, whatsappLink } from '../../lib/site';
+
+const title = 'Automatización e IA por sector en Perú | Mavetio';
+const description = 'Explora cómo automatizar pedidos, reservas, citas y cotizaciones en siete sectores de Perú. Elige tu rubro y cotiza una solución para tu empresa.';
+const examples = {
+  'comercio-y-distribucion': {
+    text: 'Si vendes por cajas y despachas por unidad, convierte las cantidades y comprueba el stock disponible antes de enviar el pedido al almacén.',
+    link: 'Conectar ventas y almacén',
+  },
+  'turismo-y-reservas': {
+    text: 'Cuando un viajero cambia la fecha de un tour, revisa los cupos del guía y del transporte antes de enviar el nuevo itinerario.',
+    link: 'Gestionar cambios de reserva',
+  },
+  'servicios-profesionales': {
+    text: 'Asigna cada solicitud al especialista adecuado y avisa al asesor cuando una propuesta siga pendiente al llegar la fecha de seguimiento.',
+    link: 'Dar seguimiento a cotizaciones',
+  },
+  'academias-y-formacion': {
+    text: 'Si un alumno cambia de turno, verifica la vacante y detén los recordatorios del grupo anterior al confirmar la nueva inscripción.',
+    link: 'Coordinar vacantes y matrículas',
+  },
+  'clinicas-y-odontologia': {
+    text: 'Cuando un paciente reprograma una cita, consulta la agenda de la sede y actualiza los recordatorios para que reciba el horario correcto.',
+    link: 'Organizar citas y recordatorios',
+  },
+  'inmobiliarias': {
+    text: 'Vincula cada consulta con el anuncio del inmueble y avisa al corredor cuando el interesado solicite una visita.',
+    link: 'Coordinar visitas a inmuebles',
+  },
+  'servicios-tecnicos-e-instalaciones': {
+    text: 'Recoge el distrito y el modelo del equipo por WhatsApp. Asigna la solicitud al técnico que cubre la zona y comprueba su disponibilidad.',
+    link: 'Asignar órdenes de servicio',
+  },
+};
+const questions = [
+  ['¿Qué pasa si mi negocio combina dos rubros?', 'Empieza por el punto donde un equipo entrega el trabajo a otro. Por ejemplo, si vendes equipos y también los instalas, podemos probar que cada pedido aprobado genere una sola orden de instalación con el distrito y el técnico asignado.'],
+  ['¿Cómo se calcula el precio de una automatización?', 'Revisamos cuántos sistemas hay que conectar, qué volumen de solicitudes manejas y qué excepciones requieren intervención humana. Para estimar el costo mensual también consideramos los canales de mensajería, el alojamiento y el uso de IA cuando corresponda.'],
+  ['¿Se puede probar en una sola sede?', 'Sí. Podemos empezar con una sede y comparar los tiempos de atención y las tareas pendientes antes y después de la prueba. Para ampliar el proceso revisamos los horarios, responsables y permisos de cada local.'],
+] as const;
+const schema = {
+  '@type': 'CollectionPage',
+  '@id': absoluteUrl('/sectores#collection'),
+  url: absoluteUrl('/sectores'),
+  name: title,
+  description,
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: sectors.map((sector, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: sector.name,
+      url: absoluteUrl('/sectores/' + sector.slug),
+    })),
+  },
+};
+const whatsapp = whatsappLink('Hola, Mavetio. Quiero evaluar una automatización para mi rubro. ¿Qué datos necesitan para cotizarla?');
 ---
-<Layout title="Automatización por negocio: pedidos, reservas y propuestas" description="Compara procesos de comercio, turismo, servicios B2B y academias en Perú: fuentes autorizadas, excepciones y pruebas para implementar automatización." schema={schema} breadcrumbs={[{ name: 'Inicio', url: '/' }, { name: 'Sectores', url: '/sectores' }]}>
-<main id="main-content" class="page-main shell"><nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="/">Inicio</a><span>/</span><span aria-current="page">Sectores</span></nav><header class="page-heading"><span class="eyebrow">Soluciones según tu operación</span><h1>Cada negocio confirma<br /><span class="gradient-text">algo distinto.</span></h1><p>En comercio se valida un pedido; en turismo, disponibilidad; en servicios, un alcance; en formación, una inscripción. Elige el recorrido y revisa qué evidencia necesita antes de avanzar.</p></header><div class="sector-grid">{sectors.map(sector => <article class="info-card"><h2><a href={'/sectores/' + sector.slug}>{sector.name}</a></h2><p>{sector.intro}</p><a class="text-link" href={'/sectores/' + sector.slug}>Explorar el flujo ↗</a></article>)}</div><section class="split-section"><div class="prose"><h2>Elige el compromiso que necesitas controlar</h2><p>Localiza el momento en que tu empresa promete un producto, una fecha o una plaza. Trabaja hacia atrás: identifica qué fuente lo confirma, qué persona autoriza una excepción y dónde se conserva ese acuerdo.</p><p>Los ejemplos son diseños de referencia. No representan resultados de clientes ni garantizan que todas las herramientas puedan integrarse.</p></div><div><h2 class="section-title">Recursos para decidir</h2><ul class="resource-list"><li><a href="/peru">Guías locales y cobertura en Perú ↗</a></li><li><a href="/servicios">Servicios e integraciones disponibles ↗</a></li><li><a href="/recursos/calculadora-ahorro-automatizacion">Estimar el valor del tiempo recuperado ↗</a></li></ul></div></section><aside class="callout"><h2>¿Tu proceso cruza atención y administración?</h2><p>Describe el traspaso entre ambos equipos. Revisaremos qué información debe viajar y qué aprobación no puede omitirse.</p><a class="button" href="/contacto">Analizar mi recorrido operativo ↗</a></aside></main>
+<Layout title={title} description={description} schema={[schema, faqSchema(questions, '/sectores')]}
+  breadcrumbs={[{ name: 'Inicio', url: '/' }, { name: 'Sectores', url: '/sectores' }]}>
+  <main id="main-content" class="page-main shell">
+    <nav class="breadcrumbs" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a><span>/</span><span aria-current="page">Sectores</span>
+    </nav>
+    <header class="page-heading">
+      <span class="eyebrow">Mavetio · Atención remota en todo el Perú</span>
+      <h1>Automatización e IA <span class="gradient-text">por sector en Perú</span></h1>
+      <p>¿Qué tarea conviene automatizar primero en tu empresa? Elige tu rubro para ver qué datos necesitas, qué herramientas puedes conectar y qué decisiones debe aprobar tu equipo.</p>
+    </header>
+    <div class="sector-grid">
+      {sectors.map(({ slug, name }) => (
+        <article class="info-card">
+          <h2><a href={'/sectores/' + slug}>{name}</a></h2>
+          <p>{examples[slug].text}</p>
+          <a class="text-link" href={'/sectores/' + slug}>{examples[slug].link} ↗</a>
+        </article>
+      ))}
+    </div>
+    <section class="split-section">
+      <div class="prose">
+        <h2>¿Tu proceso necesita inteligencia artificial?</h2>
+        <p>Imagina que una empresa de Arequipa recibe este mensaje por WhatsApp: «Quiero una visita el viernes por la tarde, pero solo si cubren mi distrito».</p>
+        <p>Un <a href="/servicios/agentes-de-inteligencia-artificial">agente de IA</a> puede interpretar la solicitud y preguntar por el distrito. Para comprobar la cobertura y buscar un horario libre, una <a href="/servicios/automatizacion-con-n8n">automatización con n8n</a> consulta la lista de zonas y la agenda.</p>
+        <p>Si el cliente ya eligió distrito y horario en un formulario, puedes empezar directamente por verificar la disponibilidad.</p>
+      </div>
+      <div>
+        <h2 class="section-title">Prepara tu proyecto</h2>
+        <ul class="resource-list">
+          <li><a href="/peru">Explorar soluciones por región ↗</a></li>
+          <li><a href="/servicios">Comparar servicios e integraciones ↗</a></li>
+          <li><a href="/recursos/calculadora-ahorro-automatizacion">Estimar el ahorro en soles ↗</a></li>
+        </ul>
+      </div>
+    </section>
+    <section class="section narrow">
+      <h2 class="section-title">Antes de elegir una solución para tu rubro</h2>
+      {questions.map(([question, answer]) => (
+        <details class="faq-item"><summary>{question}</summary><p>{answer}</p></details>
+      ))}
+    </section>
+    <aside class="callout">
+      <h2>¿Qué tarea se repite cada día en tu negocio?</h2>
+      <p>Cuéntanos tu rubro, cuántas solicitudes recibes y dónde las registras. Por ejemplo, «somos una academia en Lima y pasamos 20 consultas diarias de WhatsApp a Excel». Con eso podemos evaluar qué automatizar primero.</p>
+      <div class="hero-actions">
+        <a class="button" href="/contacto">Cotizar mi proyecto ↗</a>
+        <a class="button button-secondary" href={whatsapp}>Consultar por WhatsApp ↗</a>
+      </div>
+    </aside>
+  </main>
 </Layout>

@@ -55,7 +55,7 @@ Si falta una pieza, conserva un estado parcial con responsable y siguiente acci�
 
 ## Elige integración o aplicación según la tarea
 
-Si tu herramienta actual ya permite órdenes e intervenciones, evalúa conectar sus datos y avisos. Si no existe una pantalla adecuada para registrar el trabajo y aplicar permisos, podría justificarse un [módulo de software a medida](/servicios/desarrollo-de-software). Una automatización no corrige por sí sola una interfaz donde cualquiera puede cerrar cualquier orden.
+Si tu herramienta actual ya permite registrar órdenes e intervenciones, revisa cómo [conectar cotizaciones y visitas de servicio técnico](/sectores/servicios-tecnicos-e-instalaciones) con la agenda de tu equipo. Si no existe una pantalla adecuada para registrar el trabajo y aplicar permisos, podría justificarse un [módulo de software a medida](/servicios/desarrollo-de-software). Una automatización no corrige por sí sola una interfaz donde cualquiera puede cerrar cualquier orden.
 
 ## Prueba antes de usar datos reales
 

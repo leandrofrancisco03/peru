@@ -60,4 +60,4 @@ Revisa casos normales y difíciles antes de ampliar tráfico. Mide respuestas co
 
 Registra mensajes, consultas a herramientas, reintentos y revisiones manuales por caso atendido. Una conversación larga puede consumir más recursos que varias consultas sencillas. El [presupuesto de automatización](/blog/cuanto-cuesta-automatizar-procesos-peru) debe incluir esa supervisión.
 
-Si WhatsApp es tu canal principal, revisa primero la [incorporación a la API oficial](/blog/whatsapp-api-oficial-coexistencia-peru). Después decide qué parte de la atención se beneficia de IA. La automatización es útil cuando hace más fácil resolver el caso y retomar el control.
+Si WhatsApp es tu canal principal, revisa primero la [incorporación a la API oficial](/blog/whatsapp-api-oficial-coexistencia-peru). Si ya identificaste una consulta repetitiva y tienes respuestas de referencia, revisa cómo [implementar un asesor de IA para tu empresa](/servicios/agentes-de-inteligencia-artificial) y qué datos preparar para cotizar la primera prueba.

@@ -1,4 +1,22 @@
 ---
 import ServiceLayout from '../../layouts/ServiceLayout.astro';
 ---
-<ServiceLayout slug="automatizacion-con-n8n" />
+<ServiceLayout slug="automatizacion-con-n8n">
+  <section class="split-section">
+    <div class="prose">
+      <h2>Cómo elegir el primer proceso que vas a automatizar</h2>
+      <p>Cuenta cuántas veces haces la tarea al mes y mide el tiempo de trabajo activo. Por ejemplo, revisar 200 solicitudes durante 6 minutos cada una ocupa 20 horas al mes.</p>
+      <p>Si en una prueba la revisión baja a 2 minutos por solicitud, quedarían 6 horas y 40 minutos de trabajo. De las 13 horas y 20 minutos de diferencia, descuenta el tiempo de corregir excepciones y mantener el flujo.</p>
+      <a class="text-link" href="/recursos/calculadora-ahorro-automatizacion">Calcular el ahorro con mis cifras ↗</a>
+    </div>
+    <div class="info-card">
+      <h2>Qué comprobar antes de activar el flujo</h2>
+      <ul class="check-list">
+        <li>Envía dos veces la misma solicitud y comprueba que exista una sola tarea.</li>
+        <li>Omite el código de producto y verifica que el vendedor reciba un aviso.</li>
+        <li>Cambia el importe y confirma que la aprobación anterior quede sin efecto.</li>
+      </ul>
+      <a class="text-link" href="/blog/automatizar-compras-aprobaciones-peru">Ver la matriz de aprobación de compras ↗</a>
+    </div>
+  </section>
+</ServiceLayout>

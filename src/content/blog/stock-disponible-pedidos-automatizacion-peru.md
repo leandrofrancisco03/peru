@@ -1,7 +1,7 @@
 ---
-title: "Stock disponible: qué comprobar antes de prometer una entrega"
-description: "Distingue stock registrado, reservado y disponible al conectar ventas y almacén. Reglas y pruebas para automatizar pedidos sin prometer cantidades inexistentes."
-excerpt: "Distingue stock registrado, reservado y disponible al conectar ventas y almacén. Reglas y pruebas para automatizar pedidos sin prometer cantidades inexistentes."
+title: "Qué significa stock disponible y cómo calcularlo antes de vender"
+description: "Aprende a calcular cuántas unidades puedes vender hoy. Un ejemplo con reservas, productos dañados y cajas completas para coordinar ventas y almacén."
+excerpt: "Aprende a calcular cuántas unidades puedes vender hoy. Un ejemplo con reservas, productos dañados y cajas completas para coordinar ventas y almacén."
 category: "Operación comercial"
 tags: ["automatización", "procesos", "Perú"]
 datePublished: "2026-12-06"
@@ -9,19 +9,30 @@ image: "/og/ventas-peru.png"
 imageAlt: "Tarjeta editorial de Mavetio sobre organización y automatización empresarial."
 relatedPosts: ["automatizar-ventas-whatsapp-peru", "automatizar-reportes-ventas-peru"]
 relatedServices: ["integraciones-y-apis", "automatizacion-con-n8n"]
-ctaTitle: "Convirtamos el recorrido en una prueba"
-ctaText: "Comparte herramientas, responsables y un ejemplo anonimizado para delimitar una automatización útil."
+ctaTitle: "¿Ventas y almacén muestran cantidades distintas?"
+ctaText: "Trae un pedido anonimizado y el saldo de almacén del mismo momento. Revisaremos dónde se registra la reserva y cuándo se libera."
 ctaLabel: "Evaluar mi proceso"
-dateModified: "2026-12-29"
+dateModified: "2027-01-02"
 ---
 
-Ventas consulta una hoja que muestra doce unidades. Dos asesores ofrecen ocho unidades cada uno y ambos mensajes parecen correctos. El problema no estaba en la suma: nadie había descontado las reservas que ya comprometían el inventario.
-
-Conectar ventas y almacén exige definir qué significa «disponible». Esta guía propone un recorrido para negocios de distribución en Perú; no describe una integración existente ni garantiza disponibilidad de un producto.
+El **stock disponible** es la cantidad de un producto que puedes comprometer en un pedido nuevo en este momento. Un almacén puede tener 20 piezas en sus estantes y solo 12 disponibles para vender.
 
 ## Cómo calcular el stock disponible
 
-El stock disponible es la cantidad que todavía puedes comprometer. Con 20 piezas físicas y 6 reservadas quedan 14 disponibles si todas están aptas para venta. Si 2 están dañadas y no forman parte de la reserva, quedan 12. Antes de restar, verifica si el sistema ya descontó los bloqueos. En un [portal de distribución](/blog/portal-pedidos-distribuidores), muestra la unidad y la hora de la consulta junto al resultado.
+Parte del conteo físico del mismo producto, almacén y momento. En este ejemplo, las piezas reservadas y las dañadas son grupos distintos:
+
+| Concepto | Piezas | Qué ocurre con ellas |
+| --- | ---: | --- |
+| Existencias físicas | 20 | Incluyen todas las piezas contadas |
+| Reservadas para otro pedido | 6 | Ya tienen un compromiso |
+| Dañadas y separadas | 2 | Almacén las ha bloqueado para venta |
+| Disponibles para un pedido nuevo | **12** | **20 − 6 − 2** |
+
+Si tu sistema ya muestra 18 piezas aptas, resta solo las 6 reservadas. Descontar otra vez las dañadas dejaría dos piezas vendibles fuera del catálogo.
+
+### ¿Y si el cliente compra por caja?
+
+Supón que cada caja contiene cinco piezas y vendes cajas cerradas. Con 12 piezas disponibles puedes ofrecer **dos cajas completas** si están listas para despachar. Sobran dos piezas sueltas. Si el cliente pide tres cajas, deja la tercera pendiente de reposición y confirma con él si acepta una entrega parcial. En un [portal de pedidos para distribuidores](/blog/portal-pedidos-distribuidores), muestra la presentación junto a la cantidad para que el asesor pueda tomar esa decisión.
 
 ## El inventario necesita más de una cifra
 
@@ -63,4 +74,4 @@ Una reserva vencida debe liberarse conforme a reglas acordadas. No establezcas u
 
 Incluye dos solicitudes simultáneas, un cambio de unidad, un almacén sin datos y una cancelación posterior. El resultado aceptable puede ser «requiere confirmación» si no existe evidencia suficiente.
 
-Mide pedidos que necesitaron corregirse por disponibilidad y reservas sin operación vigente. Consulta la [guía de ventas por WhatsApp](/blog/automatizar-ventas-whatsapp-peru) para separar orientación comercial de confirmación del pedido. Empieza con un producto y un almacén antes de ampliar el recorrido.
+Mide pedidos que necesitaron corregirse por disponibilidad y reservas sin operación vigente. Consulta la [guía de ventas por WhatsApp](/blog/automatizar-ventas-whatsapp-peru) para separar orientación comercial de confirmación del pedido. Si solo puedes atender parte de una compra, revisa cómo [coordinar pedidos y entregas parciales en una distribuidora](/sectores/comercio-y-distribucion) sin duplicar la venta.

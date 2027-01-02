@@ -4,21 +4,21 @@ export const services = [
     "summary": "Conecta formularios, CRM y reportes con n8n. Reduce la copia manual de datos y deja visibles las tareas que requieren revisión.",
     "number": "01",
     "label": "Automatización de procesos",
-    "title": "Automatización con n8n para empresas en Perú",
-    "description": "Automatiza solicitudes, reportes y tareas administrativas con n8n y Python. Diseñamos recepción, validación y recuperación para tu operación en Perú.",
-    "intro": "Una solicitud recibida debe convertirse en una tarea terminada. Conectamos formularios, CRM, archivos y sistemas para que el trabajo avance con responsables, estados y una ruta de recuperación cuando algo falla.",
+    "title": "Automatización de procesos con n8n para empresas en Perú",
+    "description": "Conecta formularios, Google Sheets y tu CRM con n8n. Mavetio automatiza cotizaciones, reportes y compras. Cotiza tu primer flujo para tu empresa en Perú.",
+    "intro": "¿Tu equipo copia cada pedido del correo a una hoja de cálculo y después al sistema de ventas? En Mavetio diseñamos flujos con n8n para registrar la solicitud una sola vez, comprobar los datos y avisar a quien debe aprobarla.",
     "cases": [
       [
-        "Captación hasta asignación",
-        "Una entrada web se valida, se vincula al contacto y deja una oportunidad con responsable. Los reenvíos se reconocen sin borrar consultas legítimas de la misma persona."
+        "Asignar consultas de ventas",
+        "Cuando entra un formulario, n8n busca al cliente en el CRM y asigna la consulta al vendedor de su zona. Si el formulario se reenvía por error, el equipo conserva una sola oportunidad.",
       ],
       [
-        "Cierre comercial entre sedes",
-        "La extracción conserva origen y fecha de corte, comprueba monedas y publica el reporte con cobertura explícita. Una sede ausente genera una revisión en lugar de un total silenciosamente incompleto."
+        "Consolidar ventas por sede",
+        "Al cierre del día, el flujo reúne los reportes de cada sede y separa los importes en soles y dólares. Si falta un archivo, avisa al responsable y marca el total como parcial.",
       ],
       [
-        "Preparación administrativa",
-        "Los datos de solicitudes o archivos se transforman a un formato revisable. Los campos ambiguos quedan marcados antes de escribir en el sistema de gestión."
+        "Gestionar aprobaciones de compra",
+        "El monto y el área determinan quién revisa la solicitud. Si cambia el precio después de la aprobación, el flujo vuelve a pedir autorización antes de emitir la orden.",
       ]
     ],
     "deliverables": [
@@ -28,8 +28,16 @@ export const services = [
       "Pruebas de operación normal y fallos, más instrucciones para el responsable."
     ],
     "requirements": "Prepara una muestra anonimizada, las herramientas de origen y destino, el volumen habitual y una excepción frecuente. Revisaremos operaciones disponibles en las APIs y quién mantendrá cada fuente.",
-    "cost": "Presupuestamos conexiones, transformaciones y recuperación, además del alojamiento y mantenimiento acordados. La cantidad de nodos por sí sola no representa el trabajo: una escritura sensible puede requerir más control que varias consultas.",
+    "cost": "Separamos el costo inicial de diseño, conexiones y pruebas de los gastos recurrentes de alojamiento, herramientas y soporte. Para comparar propuestas, verifica si incluyen alertas, recuperación de tareas pendientes y capacitación para quien operará el flujo.",
     "faq": [
+      [
+        "¿Puedo empezar con Google Sheets y pasar a un CRM después?",
+        "Sí. Podemos asignar un código estable a cada solicitud y registrar su estado, responsable y fecha en la hoja. Al incorporar el CRM, ese código permite comprobar qué solicitudes ya se importaron y cuáles siguen pendientes."
+      ],
+      [
+        "¿Qué pasa si mi sistema de gestión no tiene API?",
+        "Revisamos si admite exportaciones e importaciones programadas. Por ejemplo, n8n puede preparar un archivo para que administración lo revise e importe. Si el sistema no devuelve una confirmación, dejamos esa verificación a cargo del responsable."
+      ],
       [
         "¿Qué aporta Python junto a n8n?",
         "Permite resolver transformaciones específicas cuando los pasos disponibles no bastan. Se incluye solo si simplifica el proceso y queda documentado para su mantenimiento."
@@ -48,35 +56,35 @@ export const services = [
     ],
     "source": "https://docs.n8n.io/",
     "sourceName": "Documentación oficial de n8n",
-    "caseHeading": "Tres recorridos que dejan de depender de copiar datos",
-    "deliveryHeading": "Del mapa de trabajo al flujo operable",
-    "cta": "Cotizar mi automatización",
-    "ctaTitle": "Empecemos por una entrada y un resultado",
-    "ctaText": "Describe qué inicia la tarea, dónde termina y qué excepción obliga hoy a rehacerla. Podemos delimitar un piloto verificable.",
-    "fit": "Conviene cuando una tarea se repite, tiene reglas reconocibles y existe una persona que pueda validar el resultado. Si cada solicitud exige negociar condiciones nuevas, automatizamos preparación y registro, conservando la decisión del especialista.",
-    "example": "Ejemplo propuesto: un proveedor recibe una solicitud, n8n verifica campos y consulta el catálogo. Python transforma un archivo cuando el formato lo requiere. El CRM guarda una oportunidad y una persona aprueba el borrador de cotización. Si el CRM no confirma, el evento queda pendiente de conciliación.",
-    "architecture": "n8n coordina eventos, ramas y llamadas a APIs. Python se reserva para transformaciones que lo justifican. Un registro persistente conserva referencia, etapa y resultado; las alertas identifican lo que debe revisar el responsable. No se incorpora IA para sustituir una regla que ya puede expresarse con claridad."
+    "caseHeading": "¿Qué procesos puedes automatizar con n8n?",
+    "deliveryHeading": "Qué recibe tu equipo al implementar n8n",
+    "cta": "Cotizar mi flujo con n8n",
+    "ctaTitle": "¿Cuánto costaría automatizar tu proceso?",
+    "ctaText": "Cuéntanos qué tarea repites, cuántas veces al mes y qué herramientas usas. Por ejemplo, «recibimos 40 solicitudes semanales por correo y preparamos cotizaciones en Google Sheets». Con esos datos podemos definir una primera prueba. Atendemos de forma remota en todo el Perú.",
+    "fit": "Empieza por una tarea frecuente con reglas claras y un resultado fácil de comprobar. Si cada venta requiere negociar condiciones, puedes automatizar la preparación de la propuesta y dejar el precio final en manos del vendedor.",
+    "example": "Una distribuidora de Arequipa recibe por correo una solicitud de 12 cajas. El catálogo expresa el precio por unidad. n8n busca el código del producto y comprueba cuántas unidades contiene cada caja. Si falta esa equivalencia, pide una revisión. Si está disponible, calcula la cantidad, prepara el borrador en soles y lo envía al vendedor para su aprobación.",
+    "architecture": "n8n conecta las aplicaciones y ejecuta los pasos que definimos contigo. Por ejemplo, puede leer una fila de Google Sheets, consultar el catálogo y guardar la propuesta en el CRM. Si la conexión se interrumpe, el flujo comprueba el código de la propuesta antes de volver a crearla."
   },
   {
     "slug": "agentes-de-inteligencia-artificial",
     "summary": "Atiende consultas con información aprobada, clasifica solicitudes y entrega al asesor lo que necesita para continuar.",
     "number": "02",
     "label": "Agentes de IA",
-    "title": "Agentes de IA para atención y equipos en Perú",
-    "description": "Implementa agentes que clasifican consultas, buscan información y preparan acciones con n8n, CRM y transferencia al equipo en Perú.",
-    "intro": "Convierte preguntas abiertas en consultas y tareas que tu equipo pueda resolver. Diseñamos agentes para orientación al cliente o asistencia interna, con fuentes delimitadas y permisos que se comprueban antes de actuar.",
+    "title": "Agentes de inteligencia artificial para empresas en Perú",
+    "description": "Cotiza un asesor de IA para WhatsApp o tu web. Mavetio conecta tu catálogo y CRM para responder consultas, preparar ventas y derivar casos a tu equipo.",
+    "intro": "¿Tus vendedores pasan buena parte del día explicando los mismos servicios por WhatsApp? En Mavetio diseñamos agentes de IA que consultan tu catálogo, preguntan por los datos que faltan y dejan la solicitud lista en tu CRM para que el vendedor pueda cotizar.",
     "cases": [
       [
-        "Recepción que entrega contexto",
-        "Clasificar una consulta y reunir lo necesario antes de transferirla. El asesor recibe motivo, información comprobada y pregunta pendiente."
+        "Orientar una compra en la web",
+        "El cliente describe lo que necesita. El agente compara las opciones del catálogo y explica qué incluye cada una. Si falta un dato decisivo, pide una aclaración antes de recomendar.",
       ],
       [
-        "Consulta interna por Telegram",
-        "Buscar oportunidades o pendientes del usuario autorizado. El permiso depende de su identidad registrada, no de que el modelo acepte una instrucción."
+        "Preparar una cotización por WhatsApp",
+        "El asesor de IA reúne cantidades, distrito y fecha solicitada. Busca una oportunidad abierta en el CRM y entrega al vendedor un resumen con las condiciones pendientes de confirmar.",
       ],
       [
-        "Preparación de acciones",
-        "Redactar una tarea o borrador para aprobación. Modificar importes, condiciones o estados sensibles exige controles específicos fuera del modelo."
+        "Consultar pendientes por Telegram",
+        "Un vendedor pregunta qué propuestas debe retomar hoy. El sistema comprueba su identidad y muestra solo los registros que tiene permiso para consultar.",
       ]
     ],
     "deliverables": [
@@ -86,8 +94,16 @@ export const services = [
       "Conjunto de conversaciones de evaluación, límites de uso y procedimiento de pausa."
     ],
     "requirements": "Necesitamos respuestas correctas de referencia, documentos que puedan usarse y ejemplos de consultas difíciles. Antes de conectar datos de clientes, se definen identidad, permisos y separación entre usuarios.",
-    "cost": "Se evalúan preparación de fuentes, integraciones y pruebas, junto con consumo de modelos y supervisión. La medida útil es el costo de un caso resuelto correctamente; contar mensajes sin revisar calidad oculta trabajo de corrección.",
+    "cost": "El presupuesto inicial depende de cuántas fuentes hay que preparar, qué canales se conectan y qué acciones debe ejecutar el agente. Para estimar el gasto mensual revisamos el volumen de conversaciones, el consumo del modelo, los costos del canal y el tiempo de supervisión.",
     "faq": [
+      [
+        "¿Cuál es la diferencia entre un chatbot de menú y un asesor de IA?",
+        "Un menú guía al usuario por opciones fijas. Un asesor de IA puede interpretar una petición como «necesito lo mismo que el mes pasado, pero para otra sede». Para recuperar ese pedido debe comprobar la identidad y los permisos del cliente y pedirle que confirme los cambios."
+      ],
+      [
+        "¿Podemos empezar sin tener un CRM?",
+        "Sí. Podemos probar la atención con un catálogo vigente y una bandeja que revise tu equipo. El agente prepara el resumen y lo entrega al responsable. Para consultar pedidos o actualizar oportunidades hace falta conectar el sistema que guarda esos datos."
+      ],
       [
         "¿Puede aprobar descuentos o comprometer fechas?",
         "Solo podría ejecutar acciones expresamente permitidas y validadas por reglas del negocio. El modelo no tiene autoridad para inventar condiciones o saltarse una aprobación."
@@ -105,35 +121,35 @@ export const services = [
     ],
     "source": "https://docs.n8n.io/advanced-ai/",
     "sourceName": "Documentación de IA en n8n",
-    "caseHeading": "Un agente distinto para cada responsabilidad",
+    "caseHeading": "¿Qué puede hacer un asesor de IA por tu equipo comercial?",
     "deliveryHeading": "Lo que debe quedar definido antes de activarlo",
-    "cta": "Consultar por un agente IA",
-    "ctaTitle": "Elige una pregunta que tu equipo responda cada día",
-    "ctaText": "Revisaremos la fuente correcta, el usuario autorizado y qué debe suceder si el agente no puede resolverla.",
-    "fit": "Es adecuado cuando las personas describen una necesidad con lenguaje variable y existen fuentes mantenidas por el negocio. Si faltan reglas o documentos vigentes, empezamos ordenando esa información. Para menús y estados simples puede bastar un bot sin IA.",
-    "example": "Ejemplo propuesto: una empresa de servicios recibe consultas por especialidad. El agente identifica el motivo, pide el dato que falta y consulta la ficha aprobada. Si la persona solicita una excepción de precio, prepara un resumen y asigna al asesor, pausando la respuesta automática.",
-    "architecture": "El canal entrega el mensaje; n8n conserva el estado; el modelo interpreta dentro del alcance; una API aplica permisos y devuelve datos autorizados. El CRM guarda la tarea y la persona responsable. El prompt orienta la respuesta, pero no sustituye los controles de acceso en herramientas."
+    "cta": "Cotizar un agente de IA",
+    "ctaTitle": "¿Qué consulta quieres resolver primero?",
+    "ctaText": "Envíanos una pregunta frecuente sin datos personales, la respuesta que daría tu mejor asesor y el número aproximado de consultas al día. Con eso podemos proponerte una primera prueba y estimar el costo de implementarla. Atendemos de forma remota en todo el Perú.",
+    "fit": "Revisa tus últimas consultas. Si casi todas se resuelven con un horario o un enlace, una respuesta rápida puede bastar. Si el cliente mezcla varias preguntas y el asesor necesita revisar un catálogo o una ficha técnica, elige ese caso para probar un agente con información aprobada por tu empresa.",
+    "example": "Una empresa de mantenimiento en Lima recibe este mensaje: «¿Pueden revisar seis equipos en Surco este viernes?». El agente comprueba la cobertura en la ficha de servicio y pregunta por el tipo de equipo. Si la agenda no está disponible, deja la fecha pendiente y asigna la solicitud al coordinador. El cliente sabe qué falta confirmar y el coordinador ya tiene los datos para preparar la visita.",
+    "architecture": "Con n8n conectamos el canal de atención con las fuentes que autorices. El agente interpreta la consulta y cada integración verifica los permisos antes de entregar datos. Cuando un asesor toma el caso, la automatización se pausa y el equipo recibe el historial y la siguiente acción."
   },
   {
     "slug": "integraciones-y-apis",
     "summary": "Sincroniza tu CRM, web y sistemas de gestión para que ventas y operaciones trabajen con datos coherentes.",
     "number": "03",
     "label": "Integraciones y sistemas",
-    "title": "Integración de CRM, APIs y sistemas de gestión",
-    "description": "Conecta tu web, CRM y sistemas en Perú con contratos de datos, referencias únicas y conciliación. Evalúa APIs antes de comprometer una integración.",
-    "intro": "Cuando ventas y operaciones muestran estados diferentes, necesitas decidir qué sistema manda sobre cada dato. Construimos conexiones que conservan esa responsabilidad y permiten investigar qué se recibió y qué se guardó.",
+    "title": "Integración de sistemas y APIs para empresas en Perú",
+    "description": "Conecta tu CRM, ERP y tienda online con Mavetio. Sincroniza pedidos, clientes y stock por API. Cotiza la integración de tus sistemas en Perú.",
+    "intro": "¿Tu vendedor tiene que llamar al almacén para saber si un pedido ya salió? En Mavetio conectamos tu CRM con el sistema de gestión (ERP) y tu tienda online para que ventas pueda consultar el estado del pedido sin volver a ingresar los datos.",
     "cases": [
       [
-        "Web hacia CRM",
-        "Validación del envío, recepción recuperable y asignación. El mensaje que ve el visitante corresponde al estado realmente alcanzado."
+        "Del formulario web al CRM",
+        "La integración busca al cliente antes de crear un contacto. Si vuelve a pedir una cotización, conserva la nueva solicitud y la vincula con su historial.",
       ],
       [
-        "Venta hacia operaciones",
-        "Traspaso de una versión aprobada a pedido o tarea, con identificadores relacionados y conciliación de estados."
+        "De la cotización al pedido en el ERP",
+        "Cuando ventas aprueba la cotización, el ERP recibe los productos, cantidades y precios acordados. El número de pedido vuelve al CRM para que el asesor pueda seguir la entrega.",
       ],
       [
-        "Panel de excepciones",
-        "Una vista acotada para revisar datos ambiguos o aprobar solicitudes cuando el sistema actual no ofrece ese recorrido."
+        "Del almacén a la tienda online",
+        "La tienda recibe las unidades disponibles para venta una vez descontadas las reservas. Si un producto carece de código equivalente, el equipo recibe un aviso para revisar la ficha.",
       ]
     ],
     "deliverables": [
@@ -142,9 +158,17 @@ export const services = [
       "Referencias únicas y tratamiento de errores o resultados inciertos.",
       "Guion de conciliación y revisión de cambios del proveedor."
     ],
-    "requirements": "Comparte nombres de aplicaciones, documentación disponible y la operación que debe permitir cada una. No basta saber que una plataforma tiene API: necesitamos comprobar los métodos y permisos concretos.",
-    "cost": "El alcance depende de dirección del intercambio, consistencia de datos y posibilidades de recuperación. Las APIs sin referencias externas o con cambios manuales frecuentes requieren evaluar más escenarios que una lectura programada.",
+    "requirements": "Indica los nombres y versiones de tus sistemas, qué dato necesitas compartir y con qué frecuencia cambia. Una muestra con datos ficticios nos ayuda a revisar los campos. Para la consulta inicial basta con la documentación disponible, sin contraseñas ni claves de API.",
+    "cost": "Consultar el estado de un pedido requiere menos pasos que crear la orden, reservar stock y procesar cancelaciones. Para cotizar revisamos cada operación, el volumen de registros y los controles ante fallos. Separamos la implementación de los gastos recurrentes de alojamiento, soporte y acceso a las APIs.",
     "faq": [
+      [
+        "¿Cómo sé si la API de mi CRM permite conectarlo con mi ERP?",
+        "Revisamos los permisos de tu plan y probamos una operación concreta con datos de prueba. Para mostrar el despacho en el CRM, por ejemplo, el ERP debe permitir consultar el envío y el CRM debe permitir actualizar el campo que verá el vendedor."
+      ],
+      [
+        "¿Cómo se evita crear dos pedidos si se corta la conexión?",
+        "Cada envío lleva una referencia única. Si el ERP tarda en responder, primero buscamos esa referencia. Cuando el sistema no permite verificar el resultado, dejamos la orden pendiente de revisión antes de reenviarla."
+      ],
       [
         "¿Una conexión bidireccional siempre es mejor?",
         "No. Si ambos sistemas modifican el mismo campo, necesitas reglas de conflicto. En muchos procesos conviene asignar un propietario por dato y sincronizar en una sola dirección."
@@ -156,39 +180,42 @@ export const services = [
     ],
     "posts": [
       "automatizar-leads-n8n-crm",
+      "conectar-crm-almacen-codigos-producto",
+      "preparar-datos-crm-automatizacion-peru",
+      "stock-disponible-pedidos-automatizacion-peru",
       "desarrollo-web-moderno-nextjs"
     ],
     "source": "https://developer.mozilla.org/es/docs/Web/HTTP",
     "sourceName": "Referencia de HTTP de MDN",
-    "caseHeading": "Conexiones con una fuente de verdad definida",
-    "deliveryHeading": "Una integración que pueda mantenerse",
-    "cta": "Solicitar una propuesta de integración",
-    "ctaTitle": "Comprobemos la operación que necesita cada API",
-    "ctaText": "Indica las aplicaciones y qué información debe viajar entre ellas. Revisaremos lectura, escritura, identificación y recuperación.",
-    "fit": "Conviene si existen fuentes separadas con datos que deben mantenerse coherentes. Antes de prometer sincronización, verificamos autenticación, campos, límites y operaciones disponibles. Si falta una API, evaluamos exportaciones autorizadas o un paso manual controlado.",
-    "example": "Ejemplo propuesto: ventas aprueba una oportunidad y solicita crear una orden. El CRM conserva la relación comercial; el sistema de gestión asigna el identificador de orden y controla su estado. La integración devuelve esa referencia al CRM para que el asesor consulte avances sin duplicar registros.",
-    "architecture": "Definimos contratos de datos y dirección de actualización por campo. Los webhooks reciben cambios cuando están disponibles; una consulta periódica puede conciliar lo pendiente. Una referencia externa permite localizar el efecto en destino tras una interrupción."
+    "caseHeading": "Tres integraciones por API para ventas y operaciones",
+    "deliveryHeading": "Qué entregamos con la integración",
+    "cta": "Cotizar mi integración",
+    "ctaTitle": "¿Qué sistemas necesitas conectar?",
+    "ctaText": "Cuéntanos qué haces hoy a mano. Por ejemplo, «copiamos 30 pedidos diarios de la tienda al ERP y queremos ver el despacho en el CRM». Revisaremos qué se puede conectar y cómo probarlo. Atendemos de forma remota en todo el Perú.",
+    "fit": "Empieza por el dato que más correcciones provoca. Si ventas promete entregas con un archivo de stock desactualizado, conviene conectar primero la consulta de disponibilidad. Si el problema aparece al transcribir pedidos, prioriza el envío de órdenes aprobadas al ERP.",
+    "example": "Una distribuidora de Lima vende por cajas y su almacén despacha por unidad. Un cliente de Arequipa compra 8 cajas de 12 unidades. La integración consulta la equivalencia del catálogo y envía 96 unidades al ERP. Si solo hay 80 disponibles, el asesor recibe la diferencia de 16 unidades y puede acordar una entrega parcial antes de confirmar el pedido.",
+    "architecture": "Una API permite que una aplicación consulte o actualice datos de otra. Definimos qué sistema controla cada dato y comprobamos los permisos. Si el ERP puede avisar de un cambio mediante un webhook, usamos ese aviso para actualizar el CRM. En otros casos programamos consultas según la frecuencia que admita el proveedor."
   },
   {
     "slug": "whatsapp-api-oficial",
     "summary": "Organiza consultas por WhatsApp, registra oportunidades en tu CRM y combina respuestas automáticas con atención humana.",
     "number": "04",
     "label": "WhatsApp para empresas",
-    "title": "Chatbots y automatización de WhatsApp en Perú",
-    "description": "Conecta WhatsApp Business Platform con chatbots, n8n y tu CRM en Perú. Organiza consultas y seguimiento con transferencia a asesores. Solicita una propuesta.",
-    "intro": "Haz que las consultas de WhatsApp tengan responsable y próxima acción. Preparamos la integración oficial con tus sistemas y el recorrido del asesor, desde la entrada del mensaje hasta el registro de la oportunidad.",
+    "title": "WhatsApp Business API oficial para empresas en Perú",
+    "description": "Conecta WhatsApp con tu CRM y asigna consultas a tus vendedores. Cotiza con Mavetio la integración de la API oficial en Perú, con o sin chatbot.",
+    "intro": "Cuando dos vendedores responden al mismo cliente y otra consulta queda sin atender, ¿cómo decides quién sigue cada venta? En Mavetio integramos la API oficial de WhatsApp Business con tu CRM para asignar conversaciones, registrar pedidos y avisar al asesor cuando toca retomar una cotización.",
     "cases": [
       [
-        "Responsable desde la primera consulta",
-        "Asignar por reglas comerciales y conservar el motivo. Las conversaciones sin aceptar quedan visibles para revisión."
+        "Asignar consultas por sede",
+        "Si el cliente indica su ciudad, el flujo busca al equipo que cubre esa zona. Si faltan datos o nadie acepta la consulta, queda en una bandeja de pendientes.",
       ],
       [
-        "Atención compartida con pausa",
-        "Coordinar agente y asesor mediante estados. La intervención humana detiene las respuestas automáticas del caso correspondiente."
+        "Pasar del chatbot a un asesor",
+        "El bot recoge el producto y la cantidad. Cuando el cliente pide un descuento, el asesor recibe esos datos y el bot deja de responder en esa conversación.",
       ],
       [
-        "Seguimiento según la oportunidad",
-        "Preparar tareas y comunicaciones desde el estado vigente, respetando preferencias y las reglas aplicables del canal."
+        "Retomar una cotización",
+        "Antes de recordar una propuesta al vendedor, el flujo consulta el CRM. Si el cliente ya compró o pidió detener el seguimiento, cancela la tarea.",
       ]
     ],
     "deliverables": [
@@ -198,15 +225,15 @@ export const services = [
       "Pruebas de mensajes, estados, duplicados y caída de la conexión al CRM."
     ],
     "requirements": "Necesitamos identificar administradores, herramientas conectadas y recorrido actual de atención. Las autorizaciones se gestionan por mecanismos acordados; no pedimos contraseñas en una consulta inicial.",
-    "cost": "Separamos implementación de bandeja o proveedor, mensajería aplicable, infraestructura y consumo de IA si se incorpora. Las condiciones se verifican al cotizar; no se garantiza aprobación de activos ni plantillas.",
+    "cost": "Cotizamos por separado la configuración inicial, las integraciones y las pruebas. Para estimar el gasto mensual revisamos el volumen y tipo de mensajes, la bandeja de atención, el proveedor y el consumo de IA si eliges un chatbot. Verificamos las tarifas vigentes al preparar la propuesta.",
     "faq": [
       [
         "¿Pueden conectar el CRM sin añadir IA?",
         "Sí. Registrar, asignar y dar visibilidad a pendientes puede ser el primer alcance. La interpretación con IA se incorpora cuando existe una necesidad y fuentes adecuadas."
       ],
       [
-        "¿Qué hay que comprobar sobre coexistencia?",
-        "Se revisa si el flujo oficial disponible permite incorporar la cuenta y el número, y qué limitaciones operativas tiene. La evaluación debe realizarse antes de cambiar la atención existente."
+        "¿Puedo conservar mi número y seguir usando la app WhatsApp Business?",
+        "Primero revisamos cómo está registrado el número y si tu cuenta admite la coexistencia de la aplicación y la API. Si esa opción no está disponible, evaluamos contigo las alternativas antes de hacer cambios en el canal."
       ]
     ],
     "posts": [
@@ -216,35 +243,35 @@ export const services = [
     ],
     "source": "https://developers.facebook.com/docs/whatsapp/",
     "sourceName": "Documentación oficial de WhatsApp",
-    "caseHeading": "Qué debe continuar después de recibir el mensaje",
+    "caseHeading": "Tres tareas de ventas que puedes automatizar por WhatsApp",
     "deliveryHeading": "Preparación del canal y pruebas de atención",
-    "cta": "Consultar por WhatsApp empresarial",
-    "ctaTitle": "Antes del bot, revisemos cómo atiende tu equipo",
-    "ctaText": "Cuéntanos qué aplicación usas, quién administra el número y dónde deberían registrarse las solicitudes.",
-    "fit": "Tiene sentido cuando necesitas relacionar conversaciones con CRM, tareas o pedidos. Revisamos cuenta, número, accesos y modalidad de incorporación. La posible coexistencia con la aplicación Business se comprueba para el caso concreto; no se ofrece como garantía universal.",
-    "example": "Ejemplo propuesto: llega una consulta de producto, se identifica el motivo y se crea una oportunidad. Al tomar el caso, el asesor pausa la automatización. El stock se consulta en el sistema autorizado y el pedido solo se confirma cuando operaciones registra su aceptación.",
+    "cta": "Cotizar la integración",
+    "ctaTitle": "¿Cuánto costaría integrar WhatsApp en tu empresa?",
+    "ctaText": "Indica cuántos asesores atienden, cuántas consultas reciben al día y dónde registran las ventas. Con esos datos podemos delimitar una primera integración y estimar sus costos. La atención es remota para todo el Perú.",
+    "fit": "Si una persona atiende las consultas y puede hacer seguimiento desde la aplicación WhatsApp Business, quizá le baste con organizar las conversaciones por etiquetas. La API cobra sentido cuando varios asesores necesitan compartir el historial, consultar el sistema de pedidos o actualizar el CRM sin copiar cada mensaje.",
+    "example": "Una ferretería de Arequipa pide a su distribuidor 30 cajas de tornillos por WhatsApp. El sistema encuentra una cotización abierta para esa ferretería y avisa al vendedor responsable. Si el almacén registra solo 20 cajas disponibles, el asesor puede proponer una entrega parcial. El pedido se registra cuando el comprador acepta y almacén confirma la reserva.",
     "architecture": "La plataforma oficial entrega eventos a una integración validada; n8n relaciona conversación y contacto, evita reenvíos repetidos y actualiza el CRM. La bandeja y el procedimiento de transferencia deben acordarse para que una persona pueda retomar el caso."
   },
   {
     "slug": "desarrollo-de-software",
-    "summary": "Crea portales y aplicaciones para registrar, aprobar y consultar el trabajo que tus herramientas actuales no cubren.",
+    "summary": "Portales de pedidos, órdenes de trabajo y aprobaciones conectadas a los sistemas de tu empresa.",
     "number": "05",
-    "label": "Software y aplicaciones",
-    "title": "Desarrollo de software empresarial en Perú",
-    "description": "Aplicaciones web, portales y software a medida para conectar trabajo y datos. Mavetio Systems define alcance, permisos e integración con tus sistemas.",
-    "intro": "Cuando una hoja o herramienta existente no permite operar el proceso, diseñamos una aplicación enfocada en el trabajo de tu equipo: registrar, revisar, aprobar y consultar información.",
+    "label": "Desarrollo de software",
+    "title": "Desarrollo de software para empresas en Perú",
+    "description": "Mavetio desarrolla software a medida para empresas en Perú. Cotiza un portal de pedidos, un sistema de órdenes de servicio o una aplicación conectada a tu CRM.",
+    "intro": "Desarrollamos aplicaciones web a medida para que ventas, almacén y administración trabajen con el mismo pedido. Definimos contigo qué puede hacer cada usuario, conectamos el sistema con tu CRM o ERP y probamos el primer módulo con tu equipo.",
     "cases": [
       [
-        "Portales internos",
-        "Solicitudes y aprobaciones con estados, responsables y acceso por rol."
+        "Portal de pedidos B2B",
+        "Cada cliente consulta su catálogo y el estado de sus pedidos. Ventas revisa cambios y almacén registra entregas parciales."
       ],
       [
-        "Web comercial conectada",
-        "Contenido rápido y formularios que entregan solicitudes verificables al equipo."
+        "Sistema de órdenes de servicio",
+        "Coordinación asigna visitas por zona. El técnico registra materiales y evidencia desde el celular. El supervisor decide si corresponde cerrar o programar otra visita."
       ],
       [
-        "Herramientas operativas",
-        "Paneles para revisar excepciones, consultar registros y coordinar tareas."
+        "Aplicación de compras internas",
+        "Cada área solicita materiales y consulta su aprobación. Si cambia el importe, la solicitud vuelve al responsable que puede autorizar la nueva versión."
       ]
     ],
     "deliverables": [
@@ -257,6 +284,18 @@ export const services = [
     "cost": "El alcance depende de pantallas, reglas, roles, integraciones y operación posterior. Se separa desarrollo de alojamiento, servicios externos y mantenimiento.",
     "faq": [
       [
+        "¿Cuánto cuesta desarrollar software a medida en Perú?",
+        "Para estimar la inversión en soles revisamos el proceso, los perfiles de usuario, las integraciones y el volumen de datos que se migrará. Conviene separar la implementación de los pagos recurrentes por alojamiento, licencias y soporte para comparar propuestas."
+      ],
+      [
+        "¿Cómo se define el plazo de entrega?",
+        "Primero delimitamos una tarea que el equipo pueda completar de principio a fin. Acordamos los hitos de diseño, conexión y pruebas con un responsable de tu empresa. El calendario depende también de los accesos al sistema existente y de la disponibilidad de datos de prueba."
+      ],
+      [
+        "¿Pueden trabajar con equipos de distintas ciudades del Perú?",
+        "Sí. Coordinamos de forma remota con responsables de cada sede. Durante las pruebas verificamos qué pedidos puede ver cada oficina y cómo se reasigna una tarea entre sedes."
+      ],
+      [
         "¿Pueden mejorar una aplicación existente?",
         "Sí, después de revisar su código, dependencias, accesos y posibilidades de mantenimiento. Se delimita qué conservar y qué necesita cambios."
       ],
@@ -266,18 +305,19 @@ export const services = [
       ]
     ],
     "posts": [
-      "desarrollo-web-moderno-nextjs",
-      "automatizar-leads-n8n-crm"
+      "portal-pedidos-distribuidores",
+      "software-interno-pymes-hojas-calculo-peru",
+      "pruebas-aceptacion-automatizacion-peru"
     ],
     "source": "https://developer.mozilla.org/es/docs/Web/HTTP",
     "sourceName": "Referencia de HTTP de MDN",
-    "caseHeading": "Interfaces que resuelven tareas concretas",
+    "caseHeading": "Qué software podemos desarrollar para tu empresa",
     "deliveryHeading": "De los requisitos a una entrega mantenible",
-    "cta": "Cotizar mi aplicación",
-    "ctaTitle": "Describe la tarea que necesita una interfaz propia",
-    "ctaText": "Revisaremos usuarios, datos y operaciones antes de elegir arquitectura o estimar el desarrollo.",
-    "fit": "Conviene cuando existe un recorrido estable que las herramientas actuales no cubren. Primero evaluamos si configurar o integrar lo disponible resuelve la necesidad; el desarrollo propio se justifica por requisitos concretos.",
-    "example": "Ejemplo propuesto: un portal interno recibe solicitudes, asigna revisión y muestra el historial de aprobaciones. Cada usuario ve los registros autorizados y el sistema de gestión conserva el estado definitivo.",
-    "architecture": "La interfaz facilita la tarea, el servidor valida identidad y permisos y la base de datos conserva los registros. Las APIs conectan el software con CRM y automatizaciones. Se define quién mantiene cada componente y cómo se recupera la información."
+    "cta": "Cotizar software a medida",
+    "ctaTitle": "¿Qué proceso quieres resolver primero?",
+    "ctaText": "Cuéntanos qué tarea se retrasa, quién la realiza y qué sistema usas hoy. Con eso podemos identificar el primer módulo y las conexiones que habría que cotizar.",
+    "fit": "Si dos sedes editan la misma hoja y cuesta saber quién aprobó un cambio, empieza por identificar qué información debe ver cada sede. Cuando tu herramienta actual ya permite separar permisos y conservar el historial, podemos evaluar su configuración antes de cotizar una aplicación.",
+    "example": "Una distribuidora recibe una solicitud de diez cajas. Almacén confirma siete y el comprador acepta una entrega parcial. El portal conserva la cantidad original, registra las siete cajas para despacho y deja las tres restantes a cargo del asesor. Así el equipo puede consultar el saldo sin reconstruir la conversación por WhatsApp.",
+    "architecture": "Revisamos qué datos se pueden leer y actualizar en tu CRM o ERP. Por ejemplo, el portal puede tomar los precios del ERP y devolver el número de pedido al CRM. Si la conexión se interrumpe, el equipo necesita ver qué envío quedó pendiente y cómo retomarlo."
   }
 ] as const;

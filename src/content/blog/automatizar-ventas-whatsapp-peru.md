@@ -61,4 +61,4 @@ Ensaya dos asesores atendiendo el mismo caso, el último producto solicitado sim
 
 Revisa consultas sin responsable, pedidos corregidos y tiempo hasta confirmación. Analiza dónde se detienen los casos: falta de datos, stock o revisión de condiciones. Enviar más mensajes no demuestra que el proceso venda mejor.
 
-Empieza por un catálogo y un canal de recepción. La solución para [comercio y distribución](/sectores/comercio-y-distribucion) conecta esa primera etapa con preparación, entrega e incidencias. Amplía cuando cada equipo pueda reconocer qué debe hacer y qué dato puede confiar.
+Empieza por un catálogo y un canal de recepción. La solución para [comercio y distribución](/sectores/comercio-y-distribucion) conecta esa primera etapa con preparación, entrega e incidencias. Si tus vendedores copian cada consulta al CRM, revisa qué necesitas para [integrar la API oficial de WhatsApp Business en tu empresa](/servicios/whatsapp-api-oficial).

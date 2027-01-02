@@ -1,7 +1,7 @@
 ---
-title: "Posventa en Perú: del reclamo a un cierre verificable"
-description: "Organiza incidencias posventa con pedido de origen, responsables y evidencias. Un diseño de automatización para evitar cierres sin resolver el problema."
-excerpt: "Organiza incidencias posventa con pedido de origen, responsables y evidencias. Un diseño de automatización para evitar cierres sin resolver el problema."
+title: "Cómo automatizar reclamos de posventa en Perú con una ficha"
+description: "Copia una ficha de reclamo y sigue un ejemplo de entrega incompleta. Aprende a asignar responsables, evitar duplicados y comprobar cada cierre."
+excerpt: "Copia una ficha de reclamo y sigue un ejemplo de entrega incompleta. Aprende a asignar responsables, evitar duplicados y comprobar cada cierre."
 category: "Operación comercial"
 tags: ["automatización", "procesos", "Perú"]
 datePublished: "2026-11-15"
@@ -9,10 +9,10 @@ image: "/og/ventas-peru.png"
 imageAlt: "Tarjeta editorial de Mavetio sobre automatización de procesos."
 relatedPosts: ["automatizar-ventas-whatsapp-peru", "automatizar-reportes-ventas-peru"]
 relatedServices: ["automatizacion-con-n8n", "whatsapp-api-oficial"]
-ctaTitle: "Revisemos el recorrido de tu equipo"
-ctaText: "Comparte herramientas, responsables y una excepción con datos anonimizados para delimitar una primera prueba."
-ctaLabel: "Evaluar mi proceso"
-dateModified: "2026-12-29"
+ctaTitle: "¿Tu equipo pierde reclamos entre WhatsApp y el sistema de pedidos?"
+ctaText: "Cuéntanos dónde registras los pedidos y quién confirma las reposiciones. Con un ejemplo ficticio podemos revisar qué pasos conectar y qué decisiones dejar a cargo de tu equipo."
+ctaLabel: "Consultar sobre mi proceso de posventa"
+dateModified: "2027-01-01"
 ---
 
 Una entrega llegó incompleta y el cliente escribe a dos asesores. Uno ofrece revisar el pedido y el otro registra el caso como resuelto porque ya respondió. La conversación avanzó, pero nadie confirmó la solución.
@@ -75,19 +75,8 @@ Separa tiempo hasta asignación, tiempo de atención y tiempo esperando informac
 El escenario de [seguimiento posventa en Lambayeque](/peru/lambayeque) desarrolla esta relación entre pedido, evidencia y cierre. Para preparar un piloto, elige un motivo frecuente y completa la [ficha de diagnóstico](/recursos) con una operación normal y una reapertura. Las obligaciones legales de reclamación deben tratarse por sus canales y reglas aplicables; un tablero interno no las sustituye.
 
 
-## Ficha para revisar un caso sin perder su historial
+## Del ejemplo a una prueba con tu equipo
 
-Antes de automatizar, completa este ejemplo con datos ficticios. Sirve como criterio de aceptación del piloto, no como formato legal de reclamación.
-
-| Dato | Ejemplo demostrativo |
-| --- | --- |
-| Caso | INC-001, asociado al pedido PED-001 |
-| Problema | Falta una unidad de la entrega registrada |
-| Responsable | Coordinación de posventa |
-| Siguiente acción | Verificar cantidades y evidencia del despacho |
-| Condición de cierre | Actuación acordada ejecutada y comprobada |
-| Motivo de reapertura | El resultado verificado no coincide con lo acordado |
-
-Conserva la relación entre incidencia, tarea y evidencia; evita copiar datos de clientes en cada herramienta. Si el sistema de pedidos no responde, el caso debe seguir pendiente de verificación. Si el cliente escribe otra vez, comprueba si añade información al caso o comunica un problema diferente.
+Si el sistema de pedidos deja de responder durante una reposición, el caso debe seguir pendiente de verificación. Al recuperar la conexión, comprueba que exista una sola orden de reposición y que ambos asesores vean el mismo estado.
 
 Para validar esas reglas, prepara los casos de la [guía de pruebas de aceptación de automatizaciones](/blog/pruebas-aceptacion-automatizacion-peru). El resultado esperado debe incluir tanto el registro correcto como la ausencia de acciones que todavía no están autorizadas.
